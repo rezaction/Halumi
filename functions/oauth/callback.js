@@ -28,7 +28,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const res = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': 'gonest-dashboard' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': 'halumi-dashboard' },
       body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code }),
     });
     const out = await res.json();

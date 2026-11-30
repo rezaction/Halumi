@@ -28,7 +28,7 @@ def write(path, content):
 # ---------------- layout ----------------
 def head(title, desc, path, extra=''):
     CURRENT[0] = path
-    full = title if title.startswith('GoNEST') else title + ' | GoNEST'
+    full = title if title.startswith('HALUMI') else title + ' | HALUMI'
     url = DOMAIN + path
     en = REVERSE.get(path)
     alt = ''
@@ -48,14 +48,14 @@ def head(title, desc, path, extra=''):
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:site_name" content="GoNEST">
+<meta property="og:site_name" content="HALUMI">
 <meta property="og:locale" content="id_ID">
-<meta name="theme-color" content="#123B67">
-<link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="48x48">
+<meta name="theme-color" content="#FAF3E0">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 {extra}</head>
 <body>
@@ -75,12 +75,14 @@ def header(nav_path):
         cur = ' aria-current="page"' if (href == nav_path or (href != '/id/' and nav_path.startswith(href))) else ''
         links += f'<a href="{href}"{cur}>{label}</a>\n'
     return f'''<header class="site-header">
-<div class="container">
-<a class="brand" href="/id/"><img src="/assets/img/logo.png" alt="" width="36" height="36">GoNEST</a>
-<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu</button>
+<div class="container header-bar">
+<a class="brand" href="/id/">HALUMI</a>
 <nav class="nav" id="site-nav" aria-label="Navigasi utama">
-{links}</nav>
-{lang_switch(CURRENT[0])}<a class="btn btn-primary" href="/id/kontak/">Hubungi Kami</a>
+{links}<a class="btn btn-primary nav-cta" href="/id/kontak/">Hubungi Kami</a></nav>
+<div class="header-tools">
+{lang_switch(CURRENT[0])}<a class="btn btn-primary header-cta" href="/id/kontak/">Hubungi Kami</a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button"><span class="bars" aria-hidden="true"></span><span class="nav-label">Menu</span></button>
+</div>
 </div>
 </header>
 <main id="main">
@@ -92,15 +94,15 @@ def footer():
 <footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
-<div><div class="footer-brand">GoNEST</div><p style="font-size:15px;max-width:320px">Pengembangan produk dan jasa maklon makanan dan minuman.</p></div>
+<div><div class="footer-brand">HALUMI</div><p style="font-size:15px;max-width:320px">Pengembangan produk dan jasa maklon makanan dan minuman.</p></div>
 <div><strong>Layanan</strong><a href="/id/layanan/pengembangan-produk/">Pengembangan Produk</a><a href="/id/layanan/jasa-maklon/">Jasa Maklon</a><a href="/id/layanan/private-label/">Private Label</a><a href="/id/layanan/oem-odm/">OEM dan ODM</a><a href="/id/layanan/kemasan/">Solusi Kemasan</a></div>
 <div><strong>Produk</strong>{cat_links}</div>
 <div><strong>Perusahaan</strong><a href="/id/tentang-kami/">Tentang Kami</a><a href="/id/tentang-kami/fasilitas/">Fasilitas</a><a href="/id/tentang-kami/jaminan-mutu/">Jaminan Mutu</a><a href="/id/tentang-kami/sertifikasi/">Sertifikasi</a><a href="/id/cara-kerja/">Cara Kerja</a><a href="/id/portofolio/">Portofolio</a><a href="/id/wawasan/">Wawasan</a><a href="/id/kontak/">Kontak</a></div>
 </div>
-<div class="footer-bottom"><span>&copy; <span id="year">2026</span> GoNEST. Hak cipta dilindungi.</span><span><a href="/id/kebijakan-privasi/" style="display:inline">Kebijakan Privasi</a> &nbsp;|&nbsp; <a href="/id/syarat-ketentuan/" style="display:inline">Syarat dan Ketentuan</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Pengaturan cookie</a></span></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> HALUMI. Hak cipta dilindungi.</span><span><a href="/id/kebijakan-privasi/" style="display:inline">Kebijakan Privasi</a> &nbsp;|&nbsp; <a href="/id/syarat-ketentuan/" style="display:inline">Syarat dan Ketentuan</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Pengaturan cookie</a></span></div>
 </div>
 </footer>
-<a class="wa-float" data-wa="Halo GoNEST, saya ingin berdiskusi tentang proyek produk." href="#" aria-label="Chat lewat WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
+<a class="wa-float" data-wa="Halo HALUMI, saya ingin berdiskusi tentang proyek produk." href="#" aria-label="Chat lewat WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
@@ -183,7 +185,7 @@ def cta_band(title='Mari Kembangkan Produk Anda Berikutnya', cat_en=None):
     return f'''<section class="section mid">
 <div class="container stack" style="align-items:flex-start">
 <h2>{E(title)}</h2>
-<p class="lead" style="font-size:19px;color:#E1EAF5;max-width:640px">Punya ide produk, atau sedang mencari mitra produksi? Ceritakan kebutuhan Anda dan tim kami akan membalas dalam satu hari kerja.</p>
+<p class="lead">Punya ide produk, atau sedang mencari mitra produksi? Ceritakan kebutuhan Anda dan tim kami akan membalas dalam satu hari kerja.</p>
 <a class="btn btn-accent" href="/id/kontak/{qs}">Mulai Konsultasi</a>
 </div>
 </section>
@@ -202,20 +204,21 @@ def inner(path, title, desc, crumbs, h1, lead, body, ld='', nav=None, cta=None):
     write(path, page)
 
 # ================= Home =================
-org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "GoNEST", "url": DOMAIN + '/id/',
+org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "HALUMI", "url": DOMAIN + '/id/',
                   "description": "Mitra pengembangan produk dan jasa maklon makanan dan minuman."}, ensure_ascii=False)
-home = head('GoNEST | Mitra Jasa Maklon Makanan & Minuman',
+home = head('HALUMI | Mitra Jasa Maklon Makanan & Minuman',
             'Pengembangan produk dan jasa maklon minuman serbuk, kopi, bumbu, dan produk herbal dengan merek Anda sendiri.',
             '/id/', f'<script type="application/ld+json">{org}</script>\n') + header('/id/') + f'''
 <section class="hero">
 <div class="container hero-grid">
-<div class="stack" style="gap:24px">
+<div class="stack hero-copy">
 <div class="eyebrow">Jasa Maklon Makanan &amp; Minuman</div>
 <h1>Membangun Produk Lebih Baik. Memproduksi Visi Brand Anda.</h1>
-<p class="lead">GoNEST adalah mitra Anda untuk pengembangan produk dan jasa maklon makanan dan minuman. Kami membawa ide Anda dari formula sampai produk jadi yang siap dipasarkan.</p>
-<div class="hero-actions"><a class="btn btn-accent" href="/id/kontak/">Diskusikan Proyek Anda</a><a class="btn btn-ghost" href="/id/produk/">Lihat Kemampuan Kami</a></div>
+<p class="lead">HALUMI adalah mitra Anda untuk pengembangan produk dan jasa maklon makanan dan minuman. Kami membawa ide Anda dari formula sampai produk jadi yang siap dipasarkan.</p>
+<div class="hero-actions"><a class="btn btn-accent" href="/id/kontak/">Diskusikan Proyek Anda</a><a class="btn btn-outline" href="/id/produk/">Lihat Kemampuan Kami</a></div>
 <div class="hero-tags"><span>Minuman Serbuk</span><span>Kopi</span><span>Bumbu &amp; Rempah</span><span>Herbal</span></div>
 </div>
+<div class="hero-visual"><span class="cap c1" aria-hidden="true"></span><span class="cap c2" aria-hidden="true"></span><span class="cap c3" aria-hidden="true"></span>
 <div class="brief">
 <div class="brief-head"><strong>Contoh brief proyek</strong><span class="chip">Contoh</span></div>
 <dl>
@@ -229,6 +232,7 @@ home = head('GoNEST | Mitra Jasa Maklon Makanan & Minuman',
 <a class="btn btn-primary" href="/id/kontak/?category=Powdered%20Beverage">Minta penawaran serupa</a>
 </div>
 </div>
+</div>
 </section>
 
 <section class="stats"><div class="container grid-4">
@@ -240,9 +244,9 @@ home = head('GoNEST | Mitra Jasa Maklon Makanan & Minuman',
 <div class="stack">
 <div class="eyebrow">Tentang perusahaan</div>
 <h2>Lebih dari Sekadar Pabrik. Mitra Pengembangan Produk Anda.</h2>
-<p>Kebanyakan pabrik maklon menjual kapasitas. GoNEST juga membawa formulasi, sampel, kontrol mutu, dan dukungan kemasan, sehingga Anda bisa meluncurkan produk dengan merek sendiri tanpa membangun pabrik.</p>
+<p>Kebanyakan pabrik maklon menjual kapasitas. HALUMI juga membawa formulasi, sampel, kontrol mutu, dan dukungan kemasan, sehingga Anda bisa meluncurkan produk dengan merek sendiri tanpa membangun pabrik.</p>
 <p>Kami bekerja dengan pengusaha yang memulai brand pertamanya, pemilik brand yang menambah lini produk, dan distributor yang membutuhkan mitra produksi yang andal.</p>
-<a class="link-arrow" href="/id/tentang-kami/">Tentang GoNEST &rarr;</a>
+<a class="link-arrow" href="/id/tentang-kami/">Tentang HALUMI &rarr;</a>
 </div>
 {ph('production floor', 'tall')}
 </div>
@@ -257,7 +261,7 @@ home = head('GoNEST | Mitra Jasa Maklon Makanan & Minuman',
 
 <section class="section dark">
 <div class="container">
-{section_head('Mengapa GoNEST', 'Mitra yang Tepat untuk Produk Anda Berikutnya')}
+{section_head('Mengapa HALUMI', 'Mitra yang Tepat untuk Produk Anda Berikutnya')}
 <div class="grid-4">
 <div class="card"><h3>Pengembangan produk</h3><p>Formulasi, penyesuaian rasa, dan putaran sampel ditangani tim R&amp;D kami.</p></div>
 <div class="card"><h3>Manufaktur</h3><p>Lini pencampuran, pengisian, dan penyegelan yang ukurannya pas untuk startup dan brand yang bertumbuh.</p></div>
@@ -326,10 +330,10 @@ write('/id/', home)
 def about_trust_badges():
     return '<div class="badges"><span class="badge">BPOM</span><span class="badge">Halal</span><span class="badge">HACCP</span><span class="badge">ISO 22000</span></div>'
 
-inner('/id/tentang-kami/', 'Tentang GoNEST', 'GoNEST adalah mitra pengembangan produk dan jasa maklon makanan dan minuman untuk pemilik brand, pengusaha, dan distributor.',
-      [('Beranda', '/id/'), ('Tentang Kami', None)], 'Tentang GoNEST', 'Mitra pengembangan produk dan manufaktur untuk brand makanan dan minuman.',
+inner('/id/tentang-kami/', 'Tentang HALUMI', 'HALUMI adalah mitra pengembangan produk dan jasa maklon makanan dan minuman untuk pemilik brand, pengusaha, dan distributor.',
+      [('Beranda', '/id/'), ('Tentang Kami', None)], 'Tentang HALUMI', 'Mitra pengembangan produk dan manufaktur untuk brand makanan dan minuman.',
       sec('<div class="split"><div class="stack"><div class="eyebrow">Gambaran perusahaan</div><h2>Siapa Kami</h2>'
-          '<p>GoNEST mengembangkan dan memproduksi minuman serbuk, kopi, bumbu, dan produk herbal untuk brand lain. Kami memadukan lantai produksi dengan meja R&amp;D, sehingga klien bisa datang dengan ide dan pulang dengan produk.</p>'
+          '<p>HALUMI mengembangkan dan memproduksi minuman serbuk, kopi, bumbu, dan produk herbal untuk brand lain. Kami memadukan lantai produksi dengan meja R&amp;D, sehingga klien bisa datang dengan ide dan pulang dengan produk.</p>'
           '<p>[Ganti dengan sejarah perusahaan yang sebenarnya: tahun berdiri, lokasi, perkembangan, dan tonggak penting.]</p></div>' + ph('company building', 'tall') + '</div>')
       + sec(section_head('Visi dan misi', 'Yang Menuntun Pekerjaan Kami')
             + '<div class="grid-2"><div class="card"><h3>Visi</h3><p>Menjadi mitra manufaktur makanan dan minuman yang paling dipercaya bagi brand Indonesia yang bertumbuh.</p></div>'
@@ -347,11 +351,11 @@ inner('/id/tentang-kami/', 'Tentang GoNEST', 'GoNEST adalah mitra pengembangan p
             + '<div class="card plain"><h3>Konsistensi</h3><p>Sampel yang disetujui menjadi tolok ukur setiap batch yang kami lepas.</p></div>'
             + '<div class="card plain"><h3>Kerahasiaan</h3><p>Formula dan merek Anda adalah milik Anda.</p></div></div>'))
 
-inner('/id/tentang-kami/profil-perusahaan/', 'Profil Perusahaan', 'Profil perusahaan GoNEST: fokus bisnis, kategori produk, layanan, dan kapasitas produksi.',
-      [('Beranda', '/id/'), ('Tentang Kami', '/id/tentang-kami/'), ('Profil Perusahaan', None)], 'Profil Perusahaan', 'Fakta tentang GoNEST dalam satu halaman.',
-      sec(section_head('Sekilas', 'GoNEST Singkatnya', 'Isian dalam kurung siku adalah placeholder yang harus diganti dengan data perusahaan yang sebenarnya.')
+inner('/id/tentang-kami/profil-perusahaan/', 'Profil Perusahaan', 'Profil perusahaan HALUMI: fokus bisnis, kategori produk, layanan, dan kapasitas produksi.',
+      [('Beranda', '/id/'), ('Tentang Kami', '/id/tentang-kami/'), ('Profil Perusahaan', None)], 'Profil Perusahaan', 'Fakta tentang HALUMI dalam satu halaman.',
+      sec(section_head('Sekilas', 'HALUMI Singkatnya', 'Isian dalam kurung siku adalah placeholder yang harus diganti dengan data perusahaan yang sebenarnya.')
           + table(['Hal', 'Keterangan'], [
-              ('Nama perusahaan', '[Nama badan hukum]'), ('Merek', 'GoNEST'), ('Tahun berdiri', '[Tahun]'), ('Lokasi', '[Kota, provinsi]'),
+              ('Nama perusahaan', '[Nama badan hukum]'), ('Merek', 'HALUMI'), ('Tahun berdiri', '[Tahun]'), ('Lokasi', '[Kota, provinsi]'),
               ('Fokus bisnis', 'Pengembangan produk dan jasa maklon makanan dan minuman'),
               ('Kategori produk', 'Minuman serbuk, kopi, bumbu dan rempah, produk herbal'),
               ('Layanan', 'Pengembangan produk, jasa maklon, private label, OEM dan ODM, dukungan kemasan'),
@@ -365,12 +369,12 @@ mach = table(['Peralatan', 'Fungsi', 'Kapasitas'], [
     ('Mesin pengisi pouch', 'Mengisi dan menyegel stand-up pouch', '[Unit per menit]'), ('Mesin sangrai kopi', 'Menyangrai green bean', '30 kg per batch'),
     ('Grinder / pulverizer', 'Menggiling rempah dan kopi', '[kg per jam]'), ('Metal detector', 'Memeriksa barang jadi', 'Inline'),
     ('Moisture analyzer', 'Uji kadar air di laboratorium', 'Setiap batch')], 560)
-inner('/id/tentang-kami/fasilitas/', 'Fasilitas Kami', 'Area produksi, mesin, dan laboratorium GoNEST untuk minuman serbuk, kopi, bumbu, dan produk herbal.',
+inner('/id/tentang-kami/fasilitas/', 'Fasilitas Kami', 'Area produksi, mesin, dan laboratorium HALUMI untuk minuman serbuk, kopi, bumbu, dan produk herbal.',
       [('Beranda', '/id/'), ('Tentang Kami', '/id/tentang-kami/'), ('Fasilitas', None)], 'Fasilitas Kami', 'Tempat produk Anda dibuat.',
       sec(section_head('Area produksi', 'Menyusuri Pabrik', 'Foto-foto ini masih placeholder. Pakai foto asli pabrik.') + f'<div class="grid-3">{fac_cards}</div>')
       + sec(section_head('Mesin', 'Daftar Peralatan') + mach, 'white'))
 
-inner('/id/tentang-kami/jaminan-mutu/', 'Jaminan Mutu', 'Cara GoNEST memeriksa bahan baku, produksi, dan barang jadi, serta bagaimana batch dilacak.',
+inner('/id/tentang-kami/jaminan-mutu/', 'Jaminan Mutu', 'Cara HALUMI memeriksa bahan baku, produksi, dan barang jadi, serta bagaimana batch dilacak.',
       [('Beranda', '/id/'), ('Tentang Kami', '/id/tentang-kami/'), ('Jaminan Mutu', None)], 'Jaminan Mutu', 'Setiap batch dibandingkan dengan sampel yang Anda setujui.',
       sec(section_head('Tiga titik pemeriksaan', 'Cara Kami Mengendalikan Mutu')
           + '<div class="grid-3"><div class="card plain"><h3>Bahan baku masuk</h3><p>Setiap kiriman diperiksa tampilan, berat, dan dokumennya sebelum masuk gudang.</p></div>'
@@ -382,7 +386,7 @@ inner('/id/tentang-kami/jaminan-mutu/', 'Jaminan Mutu', 'Cara GoNEST memeriksa b
                                                        ('Deteksi logam', 'Barang jadi', 'Melindungi konsumen'), ('Uji mikrobiologi', 'Sesuai peraturan, di laboratorium pihak ketiga', 'Memastikan batas keamanan terpenuhi')], 560), 'white')
       + sec('<div class="split"><div class="stack"><div class="eyebrow">Ketertelusuran</div><h2>Setiap Batch Bisa Dilacak</h2><p>Setiap batch mendapat kode lot. Lot bahan baku, tanggal produksi, dan hasil QC dicatat dan dihubungkan, dan sampel simpan disimpan.</p><p>Jika ada pertanyaan setelah pengiriman, kami bisa menelusurinya sampai lot bahan baku.</p></div>' + ph('quality inspection', 'tall') + '</div>'))
 
-inner('/id/tentang-kami/sertifikasi/', 'Sertifikasi', 'Sertifikasi dan perizinan yang dimiliki GoNEST, lengkap dengan ruang lingkup dan masa berlaku.',
+inner('/id/tentang-kami/sertifikasi/', 'Sertifikasi', 'Sertifikasi dan perizinan yang dimiliki HALUMI, lengkap dengan ruang lingkup dan masa berlaku.',
       [('Beranda', '/id/'), ('Tentang Kami', '/id/tentang-kami/'), ('Sertifikasi', None)], 'Sertifikasi', 'Kepatuhan yang bisa Anda verifikasi.',
       sec(section_head('Izin dan sertifikat', 'Yang Kami Miliki', 'Tabel placeholder. Cantumkan hanya sertifikat yang saat ini dimiliki perusahaan, dengan nomor dan masa berlaku yang sebenarnya, dan tambahkan pindaian dokumennya.')
           + table(['Sertifikasi', 'Ruang lingkup', 'Nomor', 'Berlaku sampai'], [
@@ -391,8 +395,8 @@ inner('/id/tentang-kami/sertifikasi/', 'Sertifikasi', 'Sertifikasi dan perizinan
           + '<p class="note" style="margin-top:12px">Jangan tampilkan sertifikasi sebelum dokumennya ada di tangan dan masih berlaku.</p>'))
 
 # ================= Services =================
-cmp_rows = [('Pemilik formula', 'Klien', 'GoNEST atau dibagi', 'GoNEST'),
-            ('Pekerjaan pengembangan', 'Klien menyediakan formula', 'GoNEST mengembangkan', 'Formula GoNEST yang sudah ada'),
+cmp_rows = [('Pemilik formula', 'Klien', 'HALUMI atau dibagi', 'HALUMI'),
+            ('Pekerjaan pengembangan', 'Klien menyediakan formula', 'HALUMI mengembangkan', 'Formula HALUMI yang sudah ada'),
             ('Pesanan minimum', 'Standar', 'Standar', 'Lebih rendah'),
             ('Waktu sampai meluncur', '5 sampai 8 minggu', '6 sampai 10 minggu', '3 sampai 5 minggu'),
             ('Cocok untuk', 'Brand yang sudah punya resep', 'Brand baru yang punya ide', 'Peluncuran cepat dan berisiko rendah')]
@@ -440,7 +444,7 @@ moq_tbl = table(['Kategori', 'Pesanan minimum', 'Setara kira-kira'], [
     ('Kopi', '300 kg sangrai; 1.000 kg instan', 'sekitar 1.500 pouch 200 g'),
     ('Bumbu dan Rempah', '500 kg per formula', 'sekitar 5.000 pouch 100 g'),
     ('Produk Herbal', '500 kg per formula', 'sekitar 25.000 sachet 20 g')])
-inner('/id/cara-kerja/', 'Cara Kerja', 'Enam tahap bekerja sama dengan GoNEST, dari konsultasi pertama sampai pengiriman, lengkap dengan pesanan minimum dan persyaratan proyek.',
+inner('/id/cara-kerja/', 'Cara Kerja', 'Enam tahap bekerja sama dengan HALUMI, dari konsultasi pertama sampai pengiriman, lengkap dengan pesanan minimum dan persyaratan proyek.',
       [('Beranda', '/id/'), ('Cara Kerja', None)], 'Cara Kerja', 'Enam tahap, urutannya sama di setiap proyek.',
       sec(section_head('Gambaran proses', 'Dari Pesan Pertama sampai Produk Jadi', 'Setiap tahap punya hasil yang jelas, sehingga Anda selalu tahu apa yang sudah disepakati dan apa yang berikutnya.') + steps_html())
       + sec(section_head('Tahapan secara rinci', 'Apa yang Terjadi di Setiap Langkah') + f'<div class="grid-2">{stage_cards}</div>', 'white')
@@ -460,13 +464,13 @@ STEP_TITLE = 'Cara Proyek {n} Berjalan'
 for c in CATS:
     path = f'/id/produk/{c["slug"]}/'
     spec_rows = ''.join(f'<tr><td>{E(k)}</td><td>{E(v)}</td></tr>' for k, v in c['specs'])
-    msg = f'Halo GoNEST, saya ingin berdiskusi tentang jasa maklon {c["name"]}.'
+    msg = f'Halo HALUMI, saya ingin berdiskusi tentang jasa maklon {c["name"]}.'
     page = head(c['hero'], c['lead'], path, faq_ld(c['faqs'])) + header('/id/produk/') + f'''
 <section class="page-hero"><div class="container">
 <div class="crumbs"><a href="/id/">Beranda</a> / <a href="/id/produk/">Produk</a> / {E(c["name"])}</div>
 <h1>{E(c["hero"])}</h1>
 <p class="lead">{E(c["lead"])}</p>
-<div class="hero-actions" style="margin-top:24px"><a class="btn btn-accent" href="/id/kontak/?category={quote(c["en"])}">Minta Penawaran</a><a class="btn btn-ghost" data-wa="{E(msg)}" href="#">Chat WhatsApp</a></div>
+<div class="hero-actions" style="margin-top:24px"><a class="btn btn-accent" href="/id/kontak/?category={quote(c["en"])}">Minta Penawaran</a><a class="btn btn-outline" data-wa="{E(msg)}" href="#">Chat WhatsApp</a></div>
 </div></section>
 
 <section class="section"><div class="container split">
@@ -506,7 +510,7 @@ for c in CATS:
     write(path, page)
 
 # ================= Portfolio =================
-inner('/id/portofolio/', 'Portofolio', 'Produk pilihan yang dikembangkan dan diproduksi GoNEST untuk mitra brand.',
+inner('/id/portofolio/', 'Portofolio', 'Produk pilihan yang dikembangkan dan diproduksi HALUMI untuk mitra brand.',
       [('Beranda', '/id/'), ('Portofolio', None)], 'Portofolio', 'Produk yang sudah kami bawa ke pasar bersama mitra kami.',
       sec(section_head('Proyek pilihan', 'Hasil Kerja Kami') + f'<div class="grid-4">{project_cards()}</div>'))
 for p in C.PROJECTS:
@@ -526,7 +530,7 @@ for a in C.ARTICLES:
     if a['cat'] not in cats_seen: cats_seen.append(a['cat'])
 chips = ''.join(f'<span class="badge">{E(c)}</span>' for c in cats_seen)
 featured = C.ARTICLES[0]
-inner('/id/wawasan/', 'Wawasan', 'Panduan tentang jasa maklon, pengembangan produk, produksi makanan dan minuman, dan kemasan dari GoNEST.',
+inner('/id/wawasan/', 'Wawasan', 'Panduan tentang jasa maklon, pengembangan produk, produksi makanan dan minuman, dan kemasan dari HALUMI.',
       [('Beranda', '/id/'), ('Wawasan', None)], 'Wawasan', 'Pengetahuan untuk produk yang lebih baik.',
       sec(section_head('Pusat pengetahuan', 'Panduan untuk Pemilik Brand')
           + f'<div class="badges" style="margin-bottom:28px">{chips}</div><div class="grid-3">{article_cards()}</div>')
@@ -545,8 +549,8 @@ for a in C.ARTICLES:
     others = [x for x in C.ARTICLES if x['slug'] != a['slug']][:3]
     ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "Article", "inLanguage": "id", "headline": a['title'], "description": a['desc'],
-        "datePublished": a["date"] or PUB_DATE, "dateModified": a["date"] or PUB_DATE, "author": {"@type": "Organization", "name": "GoNEST"},
-        "publisher": {"@type": "Organization", "name": "GoNEST"}, "mainEntityOfPage": DOMAIN + path}, ensure_ascii=False) + '</script>\n'
+        "datePublished": a["date"] or PUB_DATE, "dateModified": a["date"] or PUB_DATE, "author": {"@type": "Organization", "name": "HALUMI"},
+        "publisher": {"@type": "Organization", "name": "HALUMI"}, "mainEntityOfPage": DOMAIN + path}, ensure_ascii=False) + '</script>\n'
     body = (sec(f'<article class="prose"><p class="note">{E(a["cat"])} &middot; {E(a["read"])}</p>{body_html}'
                 f'<div class="callout"><b>Terkait di situs ini</b><ul style="margin-top:8px">{rel}</ul></div></article>')
             + sec(section_head('Lanjut membaca', 'Panduan Lainnya') + f'<div class="grid-3">{article_cards(others)}</div>', 'white'))
@@ -554,7 +558,7 @@ for a in C.ARTICLES:
 
 # ================= Contact =================
 opts = ''.join(f'<option value="{E(c["en"])}">{E(c["name"])}</option>' for c in CATS)
-contact = head('Kontak', 'Bicara dengan GoNEST tentang produk makanan atau minuman Anda. Kirim brief lewat formulir atau WhatsApp dan dapatkan balasan dalam satu hari kerja.', '/id/kontak/') + header('/id/kontak/') + f'''
+contact = head('Kontak', 'Bicara dengan HALUMI tentang produk makanan atau minuman Anda. Kirim brief lewat formulir atau WhatsApp dan dapatkan balasan dalam satu hari kerja.', '/id/kontak/') + header('/id/kontak/') + f'''
 <section class="page-hero"><div class="container">
 <div class="crumbs"><a href="/id/">Beranda</a> / Kontak</div>
 <h1>Mari Diskusikan Produk Anda</h1>
@@ -601,8 +605,8 @@ def legal(path, title, desc, lead, blocks):
     h += '</article>'
     inner(path, title, desc, [('Beranda', '/id/'), (title, None)], title, lead, sec(h))
 
-legal('/id/kebijakan-privasi/', 'Kebijakan Privasi', 'Cara situs GoNEST menangani informasi pribadi.', 'Cara situs ini menangani informasi dan bagaimana informasi itu dipakai.', [
-    ('Siapa kami', ['Situs ini dioperasikan oleh [nama badan hukum], dengan merek GoNEST, berlokasi di [alamat].']),
+legal('/id/kebijakan-privasi/', 'Kebijakan Privasi', 'Cara situs HALUMI menangani informasi pribadi.', 'Cara situs ini menangani informasi dan bagaimana informasi itu dipakai.', [
+    ('Siapa kami', ['Situs ini dioperasikan oleh [nama badan hukum], dengan merek HALUMI, berlokasi di [alamat].']),
     ('Informasi yang kami terima', ['Saat Anda mengirim formulir konsultasi, kami menerima data yang Anda ketik: nama, nomor WhatsApp, kategori produk, perkiraan pesanan, dan pesan. Kami juga menerima halaman asal pengiriman dan, jika Anda datang lewat tautan kampanye, nama kampanyenya.',
                                     'Jika Anda memilih "Kirim lewat WhatsApp" atau menghubungi kami lewat WhatsApp atau email, kami menerima informasi yang Anda kirim di sana.']),
     ('Cara kami menggunakannya', ['Kami memakai data Anda untuk membalas permintaan, menyiapkan penawaran, dan menindaklanjuti proyek Anda. Kami tidak menjual informasi Anda.']),
@@ -613,8 +617,8 @@ legal('/id/kebijakan-privasi/', 'Kebijakan Privasi', 'Cara situs GoNEST menangan
     ('Pilihan Anda', ['Anda dapat meminta kami memperbaiki atau menghapus informasi tentang Anda dengan menghubungi [email].']),
     ('Perubahan', ['Kami dapat memperbarui kebijakan ini. Tanggal di bagian atas menunjukkan versi terbaru.']),
 ])
-legal('/id/syarat-ketentuan/', 'Syarat dan Ketentuan', 'Syarat penggunaan situs GoNEST.', 'Ketentuan untuk menggunakan situs ini.', [
-    ('Penggunaan situs', ['Situs ini memberikan informasi umum tentang produk dan layanan [nama badan hukum], dengan merek GoNEST. Dengan menggunakannya, Anda menyetujui syarat ini.']),
+legal('/id/syarat-ketentuan/', 'Syarat dan Ketentuan', 'Syarat penggunaan situs HALUMI.', 'Ketentuan untuk menggunakan situs ini.', [
+    ('Penggunaan situs', ['Situs ini memberikan informasi umum tentang produk dan layanan [nama badan hukum], dengan merek HALUMI. Dengan menggunakannya, Anda menyetujui syarat ini.']),
     ('Informasi dan harga', ['Harga, pesanan minimum, waktu produksi, dan angka lain di situs ini bersifat indikatif dan dapat berubah. Penawaran atau perjanjian tertulis diperlukan untuk setiap pesanan.']),
     ('Ketersediaan tidak dijamin', ['Produk dan layanan yang ditampilkan mungkin tidak tersedia untuk setiap proyek. Kami mengonfirmasi kelayakannya saat konsultasi.']),
     ('Kekayaan intelektual', ['Teks, desain, dan gambar di situs ini dimiliki [nama badan hukum] atau pemberi lisensinya. Jangan menyalinnya tanpa izin. Formula dan materi merek Anda tetap menjadi milik Anda dan ditangani dengan perjanjian kerahasiaan terpisah ketika proyek dimulai.']),

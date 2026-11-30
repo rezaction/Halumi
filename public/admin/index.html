@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>GoNEST Dashboard</title>
-<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<title>HALUMI Dashboard</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <style>
-  :root{--primary:#123B67;--secondary:#245B91;--accent:#F2C94C;--bg:#F5F7FA;--surface:#fff;--text:#263445;--muted:#5B6B7D;--line:#DDE4EC}
+  :root{--primary:#2B2823;--secondary:#2F5F3A;--accent:#F7D048;--bg:#FAF3E0;--surface:#fff;--text:#34302A;--muted:#6B6456;--line:#E5D9B6}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   header{background:var(--primary);color:#fff;padding:18px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
@@ -19,12 +19,12 @@
   .lead{color:var(--muted);margin:0 0 28px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
   a.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
-  a.card:hover,a.card:focus-visible{border-color:var(--secondary);box-shadow:0 6px 18px rgba(18,59,103,.12);transform:translateY(-2px);outline:none}
+  a.card:hover,a.card:focus-visible{border-color:var(--secondary);box-shadow:0 6px 18px rgba(43,40,35,.12);transform:translateY(-2px);outline:none}
   .card .ico{width:42px;height:42px;border-radius:10px;background:var(--bg);color:var(--primary);display:grid;place-items:center;margin-bottom:12px}
   .card .ico svg{width:22px;height:22px}
   .card h2{font-size:17px;margin:0 0 4px;color:var(--primary)}
   .card p{margin:0;color:var(--muted);font-size:14px}
-  .badge{display:inline-block;background:var(--accent);color:#2F2200;font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+  .badge{display:inline-block;background:var(--accent);color:#2B2823;font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
   a.card.primary{background:var(--primary);border-color:var(--primary)}
   .badge[hidden]{display:none}
   .primary h2,.primary p{color:#fff}.primary p{opacity:.85}.primary .ico{background:rgba(255,255,255,.14);color:#fff}
@@ -37,7 +37,7 @@
 </style>
 </head>
 <body>
-<header><img src="/assets/img/logo.png" alt="" width="40" height="40"><b>GoNEST Dashboard</b><span id="who"></span></header>
+<header><b>HALUMI Dashboard</b><span id="who"></span></header>
 <main>
   <h1>What would you like to update?</h1>
   <p class="lead">Changes to content appear on the website about 1 to 2 minutes after you press Publish.</p>

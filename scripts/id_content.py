@@ -1,4 +1,4 @@
-# Indonesian content for the GoNEST website. Numbers use Indonesian formatting (1.000 kg, Rp 2.900).
+# Indonesian content for the HALUMI website. Numbers use Indonesian formatting (1.000 kg, Rp 2.900).
 
 import content as K
 PH = K.PHOTO_LABEL_ID  # photo key (also the file name) -> Indonesian label

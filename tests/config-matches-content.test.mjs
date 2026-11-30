@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const ctx = { window: { location: { origin: 'https://x.test' } } };
 vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL('../public/admin/config.js', import.meta.url), 'utf8'), ctx);
-const cfg = ctx.window.GONEST_CMS_CONFIG;
+const cfg = ctx.window.HALUMI_CMS_CONFIG;
 let bad = 0;
 const fail = (m) => { bad++; console.log('FAIL', m); };
 

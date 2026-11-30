@@ -1,4 +1,4 @@
-/* GoNEST static website: settings, consent, analytics, tracking and the inquiry form. No dependencies. */
+/* HALUMI static website: settings, consent, analytics, tracking and the inquiry form. No dependencies. */
 
 // ---------- Settings ----------
 // WhatsApp number, analytics IDs and the demo tape come from content/settings.json (edited in the dashboard).
@@ -23,7 +23,7 @@ var INQUIRY_ENDPOINT = '/api/inquiry';  // Cloudflare Pages Function in function
       send: 'Send Inquiry', sending: 'Sending...',
       ok: 'Thank you. Your inquiry has been sent and our team will reply within one business day.',
       fail: 'The form could not be sent right now. Please send the same details by WhatsApp: ', openWa: 'Open WhatsApp',
-      waIntro: 'Hello GoNEST, I would like to discuss a product project.', name: 'Name', wa: 'WhatsApp', cat: 'Category',
+      waIntro: 'Hello HALUMI, I would like to discuss a product project.', name: 'Name', wa: 'WhatsApp', cat: 'Category',
       vol: 'Estimated first order', idea: 'Product idea',
       cta: '/contact/'
     },
@@ -33,7 +33,7 @@ var INQUIRY_ENDPOINT = '/api/inquiry';  // Cloudflare Pages Function in function
       send: 'Kirim Permintaan', sending: 'Mengirim...',
       ok: 'Terima kasih. Permintaan Anda sudah terkirim dan tim kami akan membalas dalam satu hari kerja.',
       fail: 'Formulir belum bisa dikirim saat ini. Silakan kirim data yang sama lewat WhatsApp: ', openWa: 'Buka WhatsApp',
-      waIntro: 'Halo GoNEST, saya ingin berdiskusi tentang proyek produk.', name: 'Nama', wa: 'WhatsApp', cat: 'Kategori',
+      waIntro: 'Halo HALUMI, saya ingin berdiskusi tentang proyek produk.', name: 'Nama', wa: 'WhatsApp', cat: 'Kategori',
       vol: 'Perkiraan pesanan pertama', idea: 'Ide produk',
       cta: '/id/kontak/'
     }
@@ -82,10 +82,15 @@ var INQUIRY_ENDPOINT = '/api/inquiry';  // Cloudflare Pages Function in function
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    var setOpen = function (o) {
+      nav.classList.toggle('open', o);
+      toggle.setAttribute('aria-expanded', o ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); toggle.focus(); } });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1180) setOpen(false); });
   }
 
   // ---------- Tables: on phones, tables with 3+ columns become stacked cards (labels come from the header row) ----------

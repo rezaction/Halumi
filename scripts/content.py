@@ -16,7 +16,7 @@ def _folder(name):
 
 SETTINGS = _read(CONTENT / 'settings.json')
 DOMAIN = SETTINGS['domain'].rstrip('/')
-BRAND = SETTINGS.get('brand', 'GoNEST')
+BRAND = SETTINGS.get('brand', 'HALUMI')
 WA = re.sub(r'\D', '', SETTINGS['whatsapp'])
 DEMO = SETTINGS.get('demo', {}).get('enabled', True)
 

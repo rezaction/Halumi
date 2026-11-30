@@ -10,7 +10,7 @@ The form posts to `functions/api/inquiry.js`, a Cloudflare Pages Function. It ch
 2. In Cloudflare Pages open your project > Settings > Variables and Secrets, and add:
    - `RESEND_API_KEY` (secret)
    - `INQUIRY_TO_EMAIL`: the sales inbox that should receive inquiries
-   - `INQUIRY_FROM_EMAIL`: for example `GoNEST Website <inquiry@yourdomain.com>` (must be on the verified domain)
+   - `INQUIRY_FROM_EMAIL`: for example `HALUMI Website <inquiry@yourdomain.com>` (must be on the verified domain)
    - `ALLOWED_ORIGIN` (optional): `https://www.yourdomain.com`
 3. Every inquiry is also saved in the dashboard inbox once the database is connected (`SETUP-DASHBOARD.md`, step 4).
 4. Optional CRM or spreadsheet: set `INQUIRY_WEBHOOK_URL` to a webhook (Google Apps Script web app, Zapier, Make, or a CRM form endpoint). It receives a JSON body with name, whatsapp, category, volume, message, page, referrer, utm and receivedAt.

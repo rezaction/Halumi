@@ -3,7 +3,7 @@
 // Environment variables (Cloudflare Pages > Settings > Variables and Secrets):
 //   RESEND_API_KEY       secret   API key from resend.com (email delivery)
 //   INQUIRY_TO_EMAIL     text     where inquiries are sent, e.g. sales@yourdomain.com
-//   INQUIRY_FROM_EMAIL   text     verified sender, e.g. "GoNEST Website <inquiry@yourdomain.com>"
+//   INQUIRY_FROM_EMAIL   text     verified sender, e.g. "HALUMI Website <inquiry@yourdomain.com>"
 //   INQUIRY_WEBHOOK_URL  secret   optional: a CRM, Google Apps Script or Zapier webhook that receives the JSON
 //   ALLOWED_ORIGIN       text     optional: e.g. https://www.yourdomain.com. Requests from other origins are refused.
 //
@@ -50,7 +50,7 @@ function validate(d) {
 function emailText(d) {
   const utm = Object.keys(d.utm).length ? JSON.stringify(d.utm) : '-';
   return [
-    'New inquiry from the GoNEST website',
+    'New inquiry from the HALUMI website',
     '',
     `Name: ${d.name}`,
     `WhatsApp: ${d.whatsapp}`,

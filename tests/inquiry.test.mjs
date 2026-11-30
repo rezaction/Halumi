@@ -11,7 +11,7 @@ const mk = (body, headers = {}) =>
   new Request('https://x.test/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 
 const good = { name: 'Rina', whatsapp: '0812-3456-7890', category: 'Coffee', volume: '500 to 1,000 kg', message: 'Hello\nworld', page: '/products/coffee/', utm: { utm_source: 'ig', evil: 'x' } };
-const emailEnv = { RESEND_API_KEY: 'k', INQUIRY_TO_EMAIL: 'a@b.c', INQUIRY_FROM_EMAIL: 'GoNEST <i@b.c>' };
+const emailEnv = { RESEND_API_KEY: 'k', INQUIRY_TO_EMAIL: 'a@b.c', INQUIRY_FROM_EMAIL: 'HALUMI <i@b.c>' };
 let pass = 0, failN = 0;
 const t = (name, cond) => { cond ? pass++ : (failN++, console.log('FAIL', name)); };
 

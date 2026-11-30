@@ -1,6 +1,6 @@
 /* Dashboard (Decap CMS) configuration. Edit REPO below once, to your GitHub "owner/repository". */
 (function () {
-  var REPO = 'YOUR-GITHUB-USER/gonest-website';   // <-- change this
+  var REPO = 'YOUR-GITHUB-USER/halumi-website';   // <-- change this
   var BRANCH = 'main';
 
   var str = function (name, label, extra) { return Object.assign({ name: name, label: label, widget: 'string' }, extra || {}); };
@@ -48,7 +48,7 @@
     return { name: code, label: label, widget: 'object', fields: [text('quote', 'Quote'), str('name', 'Name'), str('role', 'Role and company')] };
   };
 
-  window.GONEST_CMS_CONFIG = {
+  window.HALUMI_CMS_CONFIG = {
     load_config_file: false,
     backend: { name: 'github', repo: REPO, branch: BRANCH, base_url: window.location.origin, auth_endpoint: 'oauth/auth' },
     site_url: window.location.origin,
@@ -61,7 +61,7 @@
     media_libraries: { default: { config: { max_file_size: 26214400, transformations: { raster_image: { format: 'webp', quality: 85, width: 2400, height: 2400 } } } } },
     collections: [
       { name: 'settings', label: 'Settings', files: [{ name: 'settings', label: 'General settings', file: 'content/settings.json', format: 'json', fields: [
-        str('brand', 'Brand name', { hint: 'Display only. Text inside pages says GoNEST; to rename the brand, ask your developer.' }),
+        str('brand', 'Brand name', { hint: 'Display only. Text inside pages says HALUMI; to rename the brand, ask your developer.' }),
         str('domain', 'Website address', { hint: 'For example https://www.yourdomain.com. Used in Google tags and the sitemap.' }),
         str('whatsapp', 'WhatsApp number (links)', { hint: 'International format, digits only, for example 6281234567890', pattern: ['^[0-9]{8,16}$', 'Digits only, no + or spaces'] }),
         str('whatsapp_display', 'WhatsApp number (as shown)'),

@@ -1,9 +1,9 @@
 {
-  "brand": "GoNEST",
-  "domain": "https://www.gonest.example",
+  "brand": "HALUMI",
+  "domain": "https://www.halumi.example",
   "whatsapp": "6281200000000",
   "whatsapp_display": "+62 812-0000-0000",
-  "email": "hello@gonest.example",
+  "email": "hello@halumi.example",
   "hours": {
     "en": "Mon to Fri, 08.00 to 17.00 WIB",
     "id": "Senin sampai Jumat, 08.00 sampai 17.00 WIB"

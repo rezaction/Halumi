@@ -60,7 +60,7 @@ CURRENT = ['']
 
 def head(title, desc, path, extra=''):
     CURRENT[0] = path
-    full = title if title.startswith('GoNEST') else title + ' | GoNEST'
+    full = title if title.startswith('HALUMI') else title + ' | HALUMI'
     url = DOMAIN + path
     return f'''<!doctype html>
 <html lang="en">
@@ -74,13 +74,13 @@ def head(title, desc, path, extra=''):
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:site_name" content="GoNEST">
-<meta name="theme-color" content="#123B67">
-<link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="48x48">
+<meta property="og:site_name" content="HALUMI">
+<meta name="theme-color" content="#FAF3E0">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 {extra}</head>
 <body>
@@ -93,12 +93,14 @@ def header(path):
         cur = ' aria-current="page"' if (href == path or (href != '/' and path.startswith(href))) else ''
         links += f'<a href="{href}"{cur}>{label}</a>\n'
     return f'''<header class="site-header">
-<div class="container">
-<a class="brand" href="/"><img src="/assets/img/logo.png" alt="" width="36" height="36">GoNEST</a>
-<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button">Menu</button>
+<div class="container header-bar">
+<a class="brand" href="/">HALUMI</a>
 <nav class="nav" id="site-nav" aria-label="Main">
-{links}</nav>
-{lang_switch(CURRENT[0])}<a class="btn btn-primary" href="/contact/">Let's Talk</a>
+{links}<a class="btn btn-primary nav-cta" href="/contact/">Let's Talk</a></nav>
+<div class="header-tools">
+{lang_switch(CURRENT[0])}<a class="btn btn-primary header-cta" href="/contact/">Let's Talk</a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button"><span class="bars" aria-hidden="true"></span><span class="nav-label">Menu</span></button>
+</div>
 </div>
 </header>
 <main id="main">
@@ -110,15 +112,15 @@ def footer():
 <footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
-<div><div class="footer-brand">GoNEST</div><p style="font-size:15px;max-width:320px">Food and beverage product development and contract manufacturing.</p></div>
+<div><div class="footer-brand">HALUMI</div><p style="font-size:15px;max-width:320px">Food and beverage product development and contract manufacturing.</p></div>
 <div><strong>Services</strong><a href="/services/product-development/">Product Development</a><a href="/services/contract-manufacturing/">Contract Manufacturing</a><a href="/services/private-label/">Private Label</a><a href="/services/oem-odm/">OEM and ODM</a><a href="/services/packaging/">Packaging Solutions</a></div>
 <div><strong>Products</strong>{cat_links}</div>
 <div><strong>Company</strong><a href="/about/">About</a><a href="/about/facilities/">Facilities</a><a href="/about/quality-assurance/">Quality Assurance</a><a href="/about/certifications/">Certifications</a><a href="/how-it-works/">How It Works</a><a href="/portfolio/">Portfolio</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a></div>
 </div>
-<div class="footer-bottom"><span>&copy; <span id="year">2026</span> GoNEST. All rights reserved.</span><span><a href="/privacy-policy/" style="display:inline">Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms/" style="display:inline">Terms and Conditions</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Cookie settings</a></span></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> HALUMI. All rights reserved.</span><span><a href="/privacy-policy/" style="display:inline">Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms/" style="display:inline">Terms and Conditions</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Cookie settings</a></span></div>
 </div>
 </footer>
-<a class="wa-float" data-wa="Hello GoNEST, I would like to discuss a product project." href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
+<a class="wa-float" data-wa="Hello HALUMI, I would like to discuss a product project." href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
@@ -184,7 +186,7 @@ def cta_band(title='Let\'s Develop Your Next Product', cat=None):
     return f'''<section class="section mid">
 <div class="container stack" style="align-items:flex-start">
 <h2>{E(title)}</h2>
-<p class="lead" style="font-size:19px;color:#E1EAF5;max-width:640px">Have a product idea, or looking for a manufacturing partner? Tell us what you need and our team will reply within one business day.</p>
+<p class="lead">Have a product idea, or looking for a manufacturing partner? Tell us what you need and our team will reply within one business day.</p>
 <a class="btn btn-accent" href="/contact/{qs}">Start Your Consultation</a>
 </div>
 </section>
@@ -198,20 +200,21 @@ def write(path, content):
 pages = ['/']
 
 # ---------------- Home ----------------
-org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "GoNEST", "url": DOMAIN,
+org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "HALUMI", "url": DOMAIN,
                   "description": "Food and beverage product development and contract manufacturing partner."}, ensure_ascii=False)
-home = head('GoNEST | Food & Beverage Contract Manufacturing Partner',
+home = head('HALUMI | Food & Beverage Contract Manufacturing Partner',
             'Product development and contract manufacturing for powdered beverages, coffee, seasoning and herbal products under your own brand.',
             '/', f'<script type="application/ld+json">{org}</script>\n') + header('/') + f'''
 <section class="hero">
 <div class="container hero-grid">
-<div class="stack" style="gap:24px">
+<div class="stack hero-copy">
 <div class="eyebrow">Food &amp; Beverage Contract Manufacturing</div>
 <h1>Building Better Products. Manufacturing Your Brand's Vision.</h1>
-<p class="lead">GoNEST is your partner for food and beverage product development and contract manufacturing. We take your idea from formula to a finished product that is ready for the shelf.</p>
-<div class="hero-actions"><a class="btn btn-accent" href="/contact/">Discuss Your Project</a><a class="btn btn-ghost" href="/products/">Explore Capabilities</a></div>
+<p class="lead">HALUMI is your partner for food and beverage product development and contract manufacturing. We take your idea from formula to a finished product that is ready for the shelf.</p>
+<div class="hero-actions"><a class="btn btn-accent" href="/contact/">Discuss Your Project</a><a class="btn btn-outline" href="/products/">Explore Capabilities</a></div>
 <div class="hero-tags"><span>Powdered Beverage</span><span>Coffee</span><span>Seasoning &amp; Spices</span><span>Herbal</span></div>
 </div>
+<div class="hero-visual"><span class="cap c1" aria-hidden="true"></span><span class="cap c2" aria-hidden="true"></span><span class="cap c3" aria-hidden="true"></span>
 <div class="brief">
 <div class="brief-head"><strong>Sample project brief</strong><span class="chip">Example</span></div>
 <dl>
@@ -225,6 +228,7 @@ home = head('GoNEST | Food & Beverage Contract Manufacturing Partner',
 <a class="btn btn-primary" href="/contact/?category=Powdered%20Beverage">Request a similar quote</a>
 </div>
 </div>
+</div>
 </section>
 
 <section class="stats"><div class="container grid-4">
@@ -236,9 +240,9 @@ home = head('GoNEST | Food & Beverage Contract Manufacturing Partner',
 <div class="stack">
 <div class="eyebrow">Company introduction</div>
 <h2>More Than a Manufacturer. Your Product Development Partner.</h2>
-<p>Most contract manufacturers sell capacity. GoNEST also brings formulation, sampling, quality control and packaging support, so you can launch a product with your own brand without building a factory.</p>
+<p>Most contract manufacturers sell capacity. HALUMI also brings formulation, sampling, quality control and packaging support, so you can launch a product with your own brand without building a factory.</p>
 <p>We work with entrepreneurs starting their first brand, owners extending a product line, and distributors who need a reliable production partner.</p>
-<a class="link-arrow" href="/about/">About GoNEST &rarr;</a>
+<a class="link-arrow" href="/about/">About HALUMI &rarr;</a>
 </div>
 {ph('production floor', 'tall')}
 </div>
@@ -253,7 +257,7 @@ home = head('GoNEST | Food & Beverage Contract Manufacturing Partner',
 
 <section class="section dark">
 <div class="container">
-{section_head('Why GoNEST', 'The Right Partner for Your Next Product')}
+{section_head('Why HALUMI', 'The Right Partner for Your Next Product')}
 <div class="grid-4">
 <div class="card"><h3>Product development</h3><p>Formulation, flavor tuning and sample rounds handled by our R&amp;D team.</p></div>
 <div class="card"><h3>Manufacturing</h3><p>Blending, filling and sealing lines sized for startups and growing brands.</p></div>
@@ -318,10 +322,10 @@ home = head('GoNEST | Food & Beverage Contract Manufacturing Partner',
 write('/', home)
 
 # ---------------- About ----------------
-about = head('About GoNEST', 'GoNEST is a food and beverage product development and contract manufacturing partner for brand owners, entrepreneurs and distributors.', '/about/') + header('/about/') + f'''
+about = head('About HALUMI', 'HALUMI is a food and beverage product development and contract manufacturing partner for brand owners, entrepreneurs and distributors.', '/about/') + header('/about/') + f'''
 <section class="page-hero"><div class="container">
 <div class="crumbs"><a href="/">Home</a> / About</div>
-<h1>About GoNEST</h1>
+<h1>About HALUMI</h1>
 <p class="lead">A product development and manufacturing partner for food and beverage brands.</p>
 </div></section>
 
@@ -329,7 +333,7 @@ about = head('About GoNEST', 'GoNEST is a food and beverage product development 
 <div class="stack">
 <div class="eyebrow">Company overview</div>
 <h2>Who We Are</h2>
-<p>GoNEST develops and manufactures powdered beverages, coffee, seasoning and herbal products for other brands. We combine a production floor with an R&amp;D desk, so a client can bring an idea and leave with a product.</p>
+<p>HALUMI develops and manufactures powdered beverages, coffee, seasoning and herbal products for other brands. We combine a production floor with an R&amp;D desk, so a client can bring an idea and leave with a product.</p>
 <p>[Replace with the real company history: founding year, location, growth, key milestones.]</p>
 </div>
 {ph('company building', 'tall')}
@@ -385,8 +389,8 @@ svc = [
 ]
 svc_cards = ''.join(f'''<div class="card plain" id="{s}"><h3>{n}</h3><p>{d}</p><ul class="list">{"".join(f"<li>{E(i)}</li>" for i in items)}</ul><a class="link-arrow" href="/services/{s}/">Learn more &rarr;</a></div>
 ''' for s, n, d, items in svc)
-cmp_rows = [('Who owns the formula', 'Client', 'GoNEST or shared', 'GoNEST'),
-            ('Development work', 'Client supplies formula', 'GoNEST develops', 'Existing GoNEST formula'),
+cmp_rows = [('Who owns the formula', 'Client', 'HALUMI or shared', 'HALUMI'),
+            ('Development work', 'Client supplies formula', 'HALUMI develops', 'Existing HALUMI formula'),
             ('Minimum order', 'Standard', 'Standard', 'Lower'),
             ('Time to launch', '5 to 8 weeks', '6 to 10 weeks', '3 to 5 weeks'),
             ('Best for', 'Brands with a recipe', 'New brands with an idea', 'Fast, low-risk starts')]
@@ -456,13 +460,13 @@ for c in CATS:
     path = f'/products/{c["slug"]}/'
     lst = lambda items: '<ul class="list">' + ''.join(f'<li>{E(i)}</li>' for i in items) + '</ul>'
     spec_rows = ''.join(f'<tr><td>{E(k)}</td><td>{E(v)}</td></tr>' for k, v in c['specs'])
-    msg = f'Hello GoNEST, I would like to discuss {c["name"]} contract manufacturing.'
+    msg = f'Hello HALUMI, I would like to discuss {c["name"]} contract manufacturing.'
     page = head(c['hero'], c['lead'], path, faq_ld(c['faqs'])) + header('/products/') + f'''
 <section class="page-hero"><div class="container">
 <div class="crumbs"><a href="/">Home</a> / <a href="/products/">Products</a> / {E(c["name"])}</div>
 <h1>{E(c["hero"])}</h1>
 <p class="lead">{E(c["lead"])}</p>
-<div class="hero-actions" style="margin-top:24px"><a class="btn btn-accent" href="/contact/?category={quote(c["name"])}">Request a Quote</a><a class="btn btn-ghost" data-wa="{E(msg)}" href="#">Chat on WhatsApp</a></div>
+<div class="hero-actions" style="margin-top:24px"><a class="btn btn-accent" href="/contact/?category={quote(c["name"])}">Request a Quote</a><a class="btn btn-outline" data-wa="{E(msg)}" href="#">Chat on WhatsApp</a></div>
 </div></section>
 
 <section class="section"><div class="container split">
@@ -504,7 +508,7 @@ for c in CATS:
 
 # ---------------- Contact ----------------
 opts = ''.join(f'<option>{E(c["name"])}</option>' for c in CATS)
-contact = head('Contact', 'Talk to GoNEST about your food or beverage product. Send a brief by form or WhatsApp and get a reply within one business day.', '/contact/') + header('/contact/') + f'''
+contact = head('Contact', 'Talk to HALUMI about your food or beverage product. Send a brief by form or WhatsApp and get a reply within one business day.', '/contact/') + header('/contact/') + f'''
 <section class="page-hero"><div class="container">
 <div class="crumbs"><a href="/">Home</a> / Contact</div>
 <h1>Let's Discuss Your Product</h1>
@@ -593,7 +597,7 @@ moq_tbl = table(['Category', 'Minimum order', 'About how many units'], [
     ('Coffee', '300 kg roasted; 1,000 kg instant', 'about 1,500 pouches of 200 g'),
     ('Seasoning and Spices', '500 kg per formula', 'about 5,000 pouches of 100 g'),
     ('Herbal Products', '500 kg per formula', 'about 25,000 sachets of 20 g')])
-inner('/how-it-works/', 'How It Works', 'The six stages of working with GoNEST, from first consultation to delivery, with minimum order and project requirements.',
+inner('/how-it-works/', 'How It Works', 'The six stages of working with HALUMI, from first consultation to delivery, with minimum order and project requirements.',
       [('Home', '/'), ('How It Works', None)], 'How It Works', 'Six stages, the same order on every project.',
       sec(section_head('Process overview', 'From First Message to Finished Product', 'Each stage has a clear output, so you always know what has been agreed and what comes next.') + steps_html())
       + sec(section_head('The stages in detail', 'What Happens at Each Step') + f'<div class="grid-2">{stage_cards}</div>', 'white')
@@ -604,11 +608,11 @@ inner('/how-it-works/', 'How It Works', 'The six stages of working with GoNEST, 
       faq_ld(faqs_how))
 
 # ---------- About sub-pages ----------
-inner('/about/company-profile/', 'Company Profile', 'Company profile of GoNEST: business focus, product categories, services and production capacity.',
-      [('Home', '/'), ('About', '/about/'), ('Company Profile', None)], 'Company Profile', 'The facts about GoNEST in one place.',
-      sec(section_head('At a glance', 'GoNEST in Brief', 'Items in square brackets are placeholders to fill with real company data.')
+inner('/about/company-profile/', 'Company Profile', 'Company profile of HALUMI: business focus, product categories, services and production capacity.',
+      [('Home', '/'), ('About', '/about/'), ('Company Profile', None)], 'Company Profile', 'The facts about HALUMI in one place.',
+      sec(section_head('At a glance', 'HALUMI in Brief', 'Items in square brackets are placeholders to fill with real company data.')
           + table(['Item', 'Detail'], [
-              ('Company name', '[Legal company name]'), ('Brand', 'GoNEST'), ('Established', '[Year]'), ('Location', '[City, province]'),
+              ('Company name', '[Legal company name]'), ('Brand', 'HALUMI'), ('Established', '[Year]'), ('Location', '[City, province]'),
               ('Business focus', 'Food and beverage product development and contract manufacturing'),
               ('Product categories', 'Powdered beverage, coffee, seasoning and spices, herbal products'),
               ('Services', 'Product development, contract manufacturing, private label, OEM and ODM, packaging support'),
@@ -625,12 +629,12 @@ mach = table(['Equipment', 'Function', 'Capacity'], [
     ('Pouch filling machine', 'Fills and seals stand-up pouches', '[Units per minute]'), ('Coffee roaster', 'Roasting green beans', '30 kg per batch'),
     ('Grinder / pulverizer', 'Grinding spices and coffee', '[kg per hour]'), ('Metal detector', 'Checks finished goods', 'Inline'),
     ('Moisture analyzer', 'Moisture testing in the lab', 'Per batch')], 560)
-inner('/about/facilities/', 'Our Facilities', 'Production areas, machines and laboratory at GoNEST for powdered beverages, coffee, seasoning and herbal products.',
+inner('/about/facilities/', 'Our Facilities', 'Production areas, machines and laboratory at HALUMI for powdered beverages, coffee, seasoning and herbal products.',
       [('Home', '/'), ('About', '/about/'), ('Facilities', None)], 'Our Facilities', 'Where your product is made.',
       sec(section_head('Production areas', 'A Walk Through the Plant', 'Photos are placeholders. Use real photos of the plant.') + f'<div class="grid-3">{fac_cards}</div>')
       + sec(section_head('Machines', 'Equipment List') + mach, 'white'))
 
-inner('/about/quality-assurance/', 'Quality Assurance', 'How GoNEST checks ingredients, production and finished goods, and how batches are traced.',
+inner('/about/quality-assurance/', 'Quality Assurance', 'How HALUMI checks ingredients, production and finished goods, and how batches are traced.',
       [('Home', '/'), ('About', '/about/'), ('Quality Assurance', None)], 'Quality Assurance', 'Every batch is compared with the sample you approved.',
       sec(section_head('Three checkpoints', 'How We Control Quality')
           + '<div class="grid-3"><div class="card plain"><h3>Incoming ingredients</h3><p>Each delivery is checked for appearance, weight and documents before it enters storage.</p></div>'
@@ -645,7 +649,7 @@ inner('/about/quality-assurance/', 'Quality Assurance', 'How GoNEST checks ingre
 certs_tbl = table(['Certification', 'Scope', 'Number', 'Valid until'], [
     ('BPOM', '[Scope]', '[Number]', '[Date]'), ('Halal', '[Scope]', '[Number]', '[Date]'), ('HACCP', '[Scope]', '[Number]', '[Date]'),
     ('ISO 22000', '[Scope]', '[Number]', '[Date]'), ('Business license (NIB)', '[Scope]', '[Number]', '[Date]')], 600)
-inner('/about/certifications/', 'Certifications', 'Certifications and licenses held by GoNEST, with scope and validity.',
+inner('/about/certifications/', 'Certifications', 'Certifications and licenses held by HALUMI, with scope and validity.',
       [('Home', '/'), ('About', '/about/'), ('Certifications', None)], 'Certifications', 'Compliance you can verify.',
       sec(section_head('Licenses and certificates', 'What We Hold', 'Placeholder table. List only certificates the company holds today, with their real numbers and expiry dates, and add scans of the documents.') + certs_tbl
           + '<p class="note" style="margin-top:12px">Do not publish a certification until the document is in hand and valid.</p>'))
@@ -701,7 +705,7 @@ for s in SERVICES:
     inner(path, s['name'], s['lead'], [('Home', '/'), ('Services', '/services/'), (s['name'], None)], s['name'], s['lead'], body, faq_ld(s['faqs']), nav='/services/')
 
 # ---------- Portfolio ----------
-inner('/portfolio/', 'Portfolio', 'Selected products GoNEST has developed and manufactured for brand partners.',
+inner('/portfolio/', 'Portfolio', 'Selected products HALUMI has developed and manufactured for brand partners.',
       [('Home', '/'), ('Portfolio', None)], 'Portfolio', 'Products we have brought to market with our partners.',
       sec(section_head('Selected projects', 'Our Work')
           + f'<div class="grid-4">{project_cards()}</div>'))
@@ -724,7 +728,7 @@ for a in ARTICLES:
 
 chips = ''.join(f'<span class="badge">{E(c)}</span>' for c in CATEGORIES)
 featured = ARTICLES[0]
-inner('/insights/', 'Insights', 'Guides on contract manufacturing, product development, food and beverage production and packaging from GoNEST.',
+inner('/insights/', 'Insights', 'Guides on contract manufacturing, product development, food and beverage production and packaging from HALUMI.',
       [('Home', '/'), ('Insights', None)], 'Insights', 'Knowledge for better products.',
       sec(section_head('Knowledge center', 'Guides for Brand Owners')
           + f'<div class="badges" style="margin-bottom:28px">{chips}</div>'
@@ -745,8 +749,8 @@ for a in ARTICLES:
     others = [x for x in ARTICLES if x['slug'] != a['slug']][:3]
     ld = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "Article", "headline": a['title'], "description": a['desc'],
-        "datePublished": a["date"] or PUB_DATE, "dateModified": a["date"] or PUB_DATE, "author": {"@type": "Organization", "name": "GoNEST"},
-        "publisher": {"@type": "Organization", "name": "GoNEST"}, "mainEntityOfPage": DOMAIN + path}, ensure_ascii=False) + '</script>\n'
+        "datePublished": a["date"] or PUB_DATE, "dateModified": a["date"] or PUB_DATE, "author": {"@type": "Organization", "name": "HALUMI"},
+        "publisher": {"@type": "Organization", "name": "HALUMI"}, "mainEntityOfPage": DOMAIN + path}, ensure_ascii=False) + '</script>\n'
     body = (sec(f'<article class="prose"><p class="note">{E(a["cat"])} &middot; {E(a["read"])}</p>{body_html}'
                 f'<div class="callout"><b>Related on this site</b><ul style="margin-top:8px">{rel}</ul></div></article>')
             + sec(section_head('Keep reading', 'More Guides') + f'<div class="grid-3">{article_cards(others)}</div>', 'white'))
@@ -761,8 +765,8 @@ def legal(path, title, desc, blocks):
     inner_html += '</article>'
     inner(path, title, desc, [('Home', '/'), (title, None)], title, 'How this website handles information and how it may be used.' if 'privacy' in path else 'The terms for using this website.', sec(inner_html), cta=cta_band())
 
-legal('/privacy-policy/', 'Privacy Policy', 'How the GoNEST website handles personal information.', [
-    ('Who we are', ['This website is operated by [legal company name], trading as GoNEST, located at [address].']),
+legal('/privacy-policy/', 'Privacy Policy', 'How the HALUMI website handles personal information.', [
+    ('Who we are', ['This website is operated by [legal company name], trading as HALUMI, located at [address].']),
     ('Information we receive', ['When you send the consultation form, we receive the details you type: name, WhatsApp number, product category, estimated order and message. We also receive the page you sent it from and, if you arrived through a campaign link, the campaign name.',
                                 'If you choose "Send via WhatsApp" or contact us by WhatsApp or email, we receive the information you send there.']),
     ('How we use it', ['We use your details to reply to your inquiry, prepare quotes and follow up on your project. We do not sell your information.']),
@@ -773,8 +777,8 @@ legal('/privacy-policy/', 'Privacy Policy', 'How the GoNEST website handles pers
     ('Your choices', ['You may ask us to correct or delete the information we hold about you by contacting [email].']),
     ('Changes', ['We may update this policy. The date at the top shows the latest version.']),
 ])
-legal('/terms/', 'Terms and Conditions', 'Terms for using the GoNEST website.', [
-    ('Use of this website', ['This website provides general information about the products and services of [legal company name], trading as GoNEST. By using it you agree to these terms.']),
+legal('/terms/', 'Terms and Conditions', 'Terms for using the HALUMI website.', [
+    ('Use of this website', ['This website provides general information about the products and services of [legal company name], trading as HALUMI. By using it you agree to these terms.']),
     ('Information and prices', ['Prices, minimum orders, lead times and other figures on this website are indicative and may change. A quote or written agreement is required for any order.']),
     ('No guarantee of availability', ['Products and services shown may not be available for every project. We confirm feasibility during consultation.']),
     ('Intellectual property', ['The text, design and images on this website belong to [legal company name] or its licensors. Do not copy them without permission. Your formulas and brand materials remain yours and are handled under a separate confidentiality agreement when a project starts.']),

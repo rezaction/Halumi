@@ -1,4 +1,4 @@
-# GoNEST website
+# HALUMI website
 
 A bilingual website (English at `/`, Indonesian at `/id/`, 35 pages each) managed from a dashboard. Plain HTML, CSS and JavaScript on the visitor's side, with a small Cloudflare Pages Function for the contact form, the login check and the inquiry inbox.
 

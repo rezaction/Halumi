@@ -19,7 +19,7 @@
       },
       {
         "path": "/contact/",
-        "label": "Talk to GoNEST"
+        "label": "Talk to HALUMI"
       }
     ],
     "sections": [
@@ -71,7 +71,7 @@
       },
       {
         "path": "/id/kontak/",
-        "label": "Hubungi GoNEST"
+        "label": "Hubungi HALUMI"
       }
     ],
     "sections": [

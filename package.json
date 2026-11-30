@@ -1,8 +1,8 @@
 {
-  "name": "gonest-website",
+  "name": "halumi-website",
   "private": true,
   "version": "1.0.0",
-  "description": "GoNEST website: content in content/, built to public/",
+  "description": "HALUMI website: content in content/, built to public/",
   "scripts": {
     "images": "node scripts/images.mjs",
     "build": "node scripts/images.mjs && python3 scripts/build.py",

@@ -10,7 +10,7 @@ Who can sign in needs **both**: an email allowed in Cloudflare Access (step 3) *
 
 ## 1. Publish from GitHub to Cloudflare Pages
 
-1. Push this folder to a GitHub repository (private is fine). Note its name, like `yourname/gonest-website`.
+1. Push this folder to a GitHub repository (private is fine). Note its name, like `yourname/halumi-website`.
 2. Cloudflare > Workers & Pages > Create > Pages > Connect to Git. Pick the repository.
 3. Framework preset: None. **Build command: `npm install && npm run build`**. **Build output directory: `public`**.
 4. Open `public/admin/config.js` and change `REPO` to your repository name. Commit.
@@ -37,9 +37,9 @@ Safety net: the site also checks the Access token itself. If these two variables
 
 ## 4. Inquiry inbox database
 
-1. Cloudflare > Storage & Databases > D1 > Create database, name `gonest-inquiries`.
+1. Cloudflare > Storage & Databases > D1 > Create database, name `halumi-inquiries`.
 2. Open it > Console, paste the contents of `migrations/0001_inquiries.sql`, run it.
-3. Pages project > Settings > Bindings > Add > D1 database. Variable name **`DB`**, pick `gonest-inquiries`. Redeploy.
+3. Pages project > Settings > Bindings > Add > D1 database. Variable name **`DB`**, pick `halumi-inquiries`. Redeploy.
 4. Email notifications still work the same way (`SETUP-TRACKING.md`, section 1). The database is stored in addition to email or webhook.
 
 ## 5. First check
@@ -65,6 +65,6 @@ Slots without a photo keep the dashed placeholder. A broken or unreadable upload
 - **Delete** removes the page on the next build.
 - **Page text that is not in the dashboard** (About, Services, How It Works, legal pages, headings and buttons) lives in `scripts/build_en.py` and `scripts/build_id.py`. Ask a developer to change it, or extend the dashboard (`public/admin/config.js` plus `scripts/content.py`).
 - **Go live**: in Settings > Demo mode, untick the demo option. This removes the marquee and lets Google index the site. Also set the real domain, WhatsApp number and contact details there.
-- **Brand name**: text inside pages says GoNEST directly. To rename it, search and replace in `content/`, `scripts/` and `public/assets/js/main.js`.
+- **Brand name**: text inside pages says HALUMI directly. To rename it, search and replace in `content/`, `scripts/` and `public/assets/js/main.js`.
 - **Editor versions**: `public/admin/cms/index.html` loads Sveltia CMS and `public/admin/classic/index.html` loads Decap CMS 3.x, both from unpkg. Once you have tested them, pin each to the exact version in the script address so a surprise update cannot change the editor.
 - Local preview: `npm install && npm run build`, then `python3 -m http.server 8080 --directory public`.
