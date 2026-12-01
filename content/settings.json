@@ -3,10 +3,10 @@
   "domain": "https://www.halumi.example",
   "whatsapp": "6281200000000",
   "whatsapp_display": "+62 812-0000-0000",
-  "email": "hello@halumi.example",
+  "email": "hello@halumi.moe",
   "hours": {
-    "en": "Mon to Fri, 08.00 to 17.00 WIB",
-    "id": "Senin sampai Jumat, 08.00 sampai 17.00 WIB"
+    "en": "Mon to Fri, 08.00 to 16.00 WIB",
+    "id": "Senin sampai Jumat, 08.00 sampai 16.00 WIB"
   },
   "address": {
     "en": "[Replace with factory and office address]",
@@ -26,9 +26,9 @@
       "id_label": "formula dikembangkan"
     },
     {
-      "en_value": "40+",
+      "en_value": "60+",
       "en_label": "brand partners served",
-      "id_value": "40+",
+      "id_value": "60+",
       "id_label": "mitra brand dilayani"
     },
     {
