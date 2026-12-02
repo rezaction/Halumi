@@ -1,0 +1,1121 @@
+{
+ "groups": [
+  {
+   "id": "header",
+   "title": "Header",
+   "desc": "Menu labels and the button at the top of every page.",
+   "where": "Every page"
+  },
+  {
+   "id": "home-hero",
+   "title": "Home: Hero",
+   "desc": "The first screen of the home page: headline, buttons and the sample brief card.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-intro",
+   "title": "Home: Introduction",
+   "desc": "The \"who we are\" block under the numbers.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-expertise",
+   "title": "Home: Expertise",
+   "desc": "Heading above the four product categories.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-why",
+   "title": "Home: Why us",
+   "desc": "The four reasons on the green band.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-process",
+   "title": "Home: Process",
+   "desc": "Heading above the six process steps.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-pricing",
+   "title": "Home: Pricing table",
+   "desc": "Heading above the minimum order and price table.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-quality",
+   "title": "Home: Quality",
+   "desc": "Quality block with certificate badges.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-portfolio",
+   "title": "Home: Portfolio",
+   "desc": "Heading above the project cards.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-testimonials",
+   "title": "Home: Testimonials",
+   "desc": "Heading above the customer quotes.",
+   "where": "Home page"
+  },
+  {
+   "id": "home-insights",
+   "title": "Home: Articles",
+   "desc": "Heading above the latest articles.",
+   "where": "Home page"
+  },
+  {
+   "id": "cta",
+   "title": "Call-to-action band",
+   "desc": "The yellow band near the bottom of most pages.",
+   "where": "Most pages"
+  },
+  {
+   "id": "footer",
+   "title": "Footer",
+   "desc": "Footer text, column titles and the floating WhatsApp message.",
+   "where": "Every page"
+  }
+ ],
+ "fields": [
+  {
+   "key": "nav.home",
+   "group": "header",
+   "label": "Menu: Home",
+   "kind": "line",
+   "en": "Home",
+   "id": "Beranda",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "nav.about",
+   "group": "header",
+   "label": "Menu: About",
+   "kind": "line",
+   "en": "About",
+   "id": "Tentang",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "nav.services",
+   "group": "header",
+   "label": "Menu: Services",
+   "kind": "line",
+   "en": "Services",
+   "id": "Layanan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "nav.products",
+   "group": "header",
+   "label": "Menu: Products",
+   "kind": "line",
+   "en": "Products",
+   "id": "Produk",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "nav.portfolio",
+   "group": "header",
+   "label": "Menu: Portfolio",
+   "kind": "line",
+   "en": "Portfolio",
+   "id": "Portofolio",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "nav.insights",
+   "group": "header",
+   "label": "Menu: Articles",
+   "kind": "line",
+   "en": "Insights",
+   "id": "Wawasan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "nav.contact",
+   "group": "header",
+   "label": "Menu: Contact",
+   "kind": "line",
+   "en": "Contact",
+   "id": "Kontak",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "header.cta",
+   "group": "header",
+   "label": "Header button",
+   "kind": "line",
+   "en": "Let's Talk",
+   "id": "Hubungi Kami",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "hero.eyebrow",
+   "group": "home-hero",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Food & Beverage Contract Manufacturing",
+   "id": "Jasa Maklon Makanan & Minuman",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "hero.title",
+   "group": "home-hero",
+   "label": "Headline",
+   "kind": "text",
+   "en": "Building Better Products. Manufacturing Your Brand's Vision.",
+   "id": "Membangun Produk Lebih Baik. Memproduksi Visi Brand Anda.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "hero.lead",
+   "group": "home-hero",
+   "label": "Intro text",
+   "kind": "text",
+   "en": "HALUMI is your partner for food and beverage product development and contract manufacturing. We take your idea from formula to a finished product that is ready for the shelf.",
+   "id": "HALUMI adalah mitra Anda untuk pengembangan produk dan jasa maklon makanan dan minuman. Kami membawa ide Anda dari formula sampai produk jadi yang siap dipasarkan.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "hero.btn1",
+   "group": "home-hero",
+   "label": "Main button",
+   "kind": "line",
+   "en": "Discuss Your Project",
+   "id": "Diskusikan Proyek Anda",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "hero.btn2",
+   "group": "home-hero",
+   "label": "Second button",
+   "kind": "line",
+   "en": "Explore Capabilities",
+   "id": "Lihat Kemampuan Kami",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "hero.tags",
+   "group": "home-hero",
+   "label": "Tags under the buttons",
+   "kind": "lines",
+   "en": "Powdered Beverage\nCoffee\nSeasoning & Spices\nHerbal",
+   "id": "Minuman Serbuk\nKopi\nBumbu & Rempah\nHerbal",
+   "hint": "One tag per line.",
+   "optional": false
+  },
+  {
+   "key": "brief.title",
+   "group": "home-hero",
+   "label": "Brief card: title",
+   "kind": "line",
+   "en": "Sample project brief",
+   "id": "Contoh brief proyek",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.chip",
+   "group": "home-hero",
+   "label": "Brief card: small badge",
+   "kind": "line",
+   "en": "Example",
+   "id": "Contoh",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.product",
+   "group": "home-hero",
+   "label": "Brief card: product",
+   "kind": "line",
+   "en": "Matcha Latte Premix",
+   "id": "Premix Latte Matcha",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.category",
+   "group": "home-hero",
+   "label": "Brief card: category",
+   "kind": "line",
+   "en": "Powdered Beverage",
+   "id": "Minuman Serbuk",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.format",
+   "group": "home-hero",
+   "label": "Brief card: format",
+   "kind": "line",
+   "en": "Sachet, 25 g net",
+   "id": "Sachet, 25 g neto",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.batch",
+   "group": "home-hero",
+   "label": "Brief card: first batch",
+   "kind": "line",
+   "en": "1,000 kg",
+   "id": "1.000 kg",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.sample",
+   "group": "home-hero",
+   "label": "Brief card: sample time",
+   "kind": "line",
+   "en": "7 to 10 working days",
+   "id": "7 sampai 10 hari kerja",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.price",
+   "group": "home-hero",
+   "label": "Brief card: price",
+   "kind": "line",
+   "en": "from Rp 2.900 / sachet",
+   "id": "mulai Rp 2.900 / sachet",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "brief.button",
+   "group": "home-hero",
+   "label": "Brief card: button",
+   "kind": "line",
+   "en": "Request a similar quote",
+   "id": "Minta penawaran serupa",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "intro.eyebrow",
+   "group": "home-intro",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Company introduction",
+   "id": "Tentang perusahaan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "intro.title",
+   "group": "home-intro",
+   "label": "Heading",
+   "kind": "text",
+   "en": "More Than a Manufacturer. Your Product Development Partner.",
+   "id": "Lebih dari Sekadar Pabrik. Mitra Pengembangan Produk Anda.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "intro.p1",
+   "group": "home-intro",
+   "label": "Paragraph 1",
+   "kind": "text",
+   "en": "Most contract manufacturers sell capacity. HALUMI also brings formulation, sampling, quality control and packaging support, so you can launch a product with your own brand without building a factory.",
+   "id": "Kebanyakan pabrik maklon menjual kapasitas. HALUMI juga membawa formulasi, sampel, kontrol mutu, dan dukungan kemasan, sehingga Anda bisa meluncurkan produk dengan merek sendiri tanpa membangun pabrik.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "intro.p2",
+   "group": "home-intro",
+   "label": "Paragraph 2",
+   "kind": "text",
+   "en": "We work with entrepreneurs starting their first brand, owners extending a product line, and distributors who need a reliable production partner.",
+   "id": "Kami bekerja dengan pengusaha yang memulai brand pertamanya, pemilik brand yang menambah lini produk, dan distributor yang membutuhkan mitra produksi yang andal.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "intro.link",
+   "group": "home-intro",
+   "label": "Link text",
+   "kind": "line",
+   "en": "About HALUMI",
+   "id": "Tentang HALUMI",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "expertise.eyebrow",
+   "group": "home-expertise",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Manufacturing capabilities",
+   "id": "Kemampuan manufaktur",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "expertise.title",
+   "group": "home-expertise",
+   "label": "Heading",
+   "kind": "text",
+   "en": "Our Manufacturing Expertise",
+   "id": "Keahlian Manufaktur Kami",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "expertise.sub",
+   "group": "home-expertise",
+   "label": "Text under the heading",
+   "kind": "text",
+   "en": "Four product categories, each with its own page covering formulas, packaging options, minimum order and sampling.",
+   "id": "Empat kategori produk, masing-masing dengan halaman sendiri tentang formula, pilihan kemasan, pesanan minimum, dan sampel.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.eyebrow",
+   "group": "home-why",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Why HALUMI",
+   "id": "Mengapa HALUMI",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.title",
+   "group": "home-why",
+   "label": "Heading",
+   "kind": "text",
+   "en": "The Right Partner for Your Next Product",
+   "id": "Mitra yang Tepat untuk Produk Anda Berikutnya",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c1t",
+   "group": "home-why",
+   "label": "Card 1: title",
+   "kind": "line",
+   "en": "Product development",
+   "id": "Pengembangan produk",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c1d",
+   "group": "home-why",
+   "label": "Card 1: text",
+   "kind": "text",
+   "en": "Formulation, flavor tuning and sample rounds handled by our R&D team.",
+   "id": "Formulasi, penyesuaian rasa, dan putaran sampel ditangani tim R&D kami.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c2t",
+   "group": "home-why",
+   "label": "Card 2: title",
+   "kind": "line",
+   "en": "Manufacturing",
+   "id": "Manufaktur",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c2d",
+   "group": "home-why",
+   "label": "Card 2: text",
+   "kind": "text",
+   "en": "Blending, filling and sealing lines sized for startups and growing brands.",
+   "id": "Lini pencampuran, pengisian, dan penyegelan yang ukurannya pas untuk startup dan brand yang bertumbuh.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c3t",
+   "group": "home-why",
+   "label": "Card 3: title",
+   "kind": "line",
+   "en": "Quality control",
+   "id": "Kontrol mutu",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c3d",
+   "group": "home-why",
+   "label": "Card 3: text",
+   "kind": "text",
+   "en": "Batch checks against your approved spec, with records kept for every run.",
+   "id": "Pemeriksaan batch terhadap spesifikasi yang Anda setujui, dengan catatan untuk setiap produksi.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c4t",
+   "group": "home-why",
+   "label": "Card 4: title",
+   "kind": "line",
+   "en": "Packaging solutions",
+   "id": "Solusi kemasan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "why.c4d",
+   "group": "home-why",
+   "label": "Card 4: text",
+   "kind": "text",
+   "en": "Help choosing pouch, sachet or jar, plus label and artwork guidance.",
+   "id": "Bantuan memilih pouch, sachet, atau jar, plus panduan label dan desain.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "process.eyebrow",
+   "group": "home-process",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Manufacturing process",
+   "id": "Proses manufaktur",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "process.title",
+   "group": "home-process",
+   "label": "Heading",
+   "kind": "text",
+   "en": "From Your Idea to a Finished Product",
+   "id": "Dari Ide Anda sampai Produk Jadi",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "process.sub",
+   "group": "home-process",
+   "label": "Text under the heading",
+   "kind": "text",
+   "en": "Six stages, the same order on every project. Typical time from first consultation to delivery is 5 to 8 weeks.",
+   "id": "Enam tahap dengan urutan yang sama di setiap proyek. Waktu umum dari konsultasi pertama sampai pengiriman adalah 5 sampai 8 minggu.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "process.link",
+   "group": "home-process",
+   "label": "Link text",
+   "kind": "line",
+   "en": "See the full process",
+   "id": "Lihat proses lengkap",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "pricing.eyebrow",
+   "group": "home-pricing",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Minimum order and indicative pricing",
+   "id": "Pesanan minimum dan harga indikatif",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "pricing.title",
+   "group": "home-pricing",
+   "label": "Heading",
+   "kind": "text",
+   "en": "Know the Numbers Before You Call",
+   "id": "Ketahui Angkanya Sebelum Menghubungi Kami",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "pricing.sub",
+   "group": "home-pricing",
+   "label": "Text under the heading",
+   "kind": "text",
+   "en": "Clear starting points help serious buyers decide faster. Final price depends on formula, ingredients, packaging and volume.",
+   "id": "Titik awal yang jelas membantu pembeli serius mengambil keputusan lebih cepat. Harga akhir tergantung formula, bahan baku, kemasan, dan volume.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "quality.eyebrow",
+   "group": "home-quality",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Facilities and quality assurance",
+   "id": "Fasilitas dan jaminan mutu",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "quality.title",
+   "group": "home-quality",
+   "label": "Heading",
+   "kind": "text",
+   "en": "Quality Starts Behind the Scenes",
+   "id": "Mutu Dimulai di Balik Layar",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "quality.text",
+   "group": "home-quality",
+   "label": "Paragraph",
+   "kind": "text",
+   "en": "Every batch is checked against your approved specification: moisture, particle size, taste, net weight and packaging seal before it leaves the plant.",
+   "id": "Setiap batch diperiksa terhadap spesifikasi yang Anda setujui: kadar air, ukuran partikel, rasa, berat neto, dan segel kemasan sebelum meninggalkan pabrik.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "quality.badges",
+   "group": "home-quality",
+   "label": "Certificate badges",
+   "kind": "lines",
+   "en": "BPOM\nHalal\nHACCP\nISO 22000",
+   "id": "BPOM\nHalal\nHACCP\nISO 22000",
+   "hint": "One badge per line. Show only certificates the company really holds.",
+   "optional": false
+  },
+  {
+   "key": "quality.note",
+   "group": "home-quality",
+   "label": "Small note under the badges",
+   "kind": "text",
+   "en": "Placeholder badges. Show only certificates the company actually holds, with valid dates.",
+   "id": "Lencana ini hanya placeholder. Tampilkan hanya sertifikat yang benar-benar dimiliki perusahaan, lengkap dengan masa berlakunya.",
+   "hint": "Tick \"Hide\" to remove the note.",
+   "optional": true
+  },
+  {
+   "key": "portfolio.eyebrow",
+   "group": "home-portfolio",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Selected product portfolio",
+   "id": "Portofolio pilihan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "portfolio.title",
+   "group": "home-portfolio",
+   "label": "Heading",
+   "kind": "text",
+   "en": "Products We Have Brought to Market",
+   "id": "Produk yang Sudah Kami Bawa ke Pasar",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "portfolio.link",
+   "group": "home-portfolio",
+   "label": "Link text",
+   "kind": "line",
+   "en": "View all projects",
+   "id": "Lihat semua proyek",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "testi.eyebrow",
+   "group": "home-testimonials",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Our business partners",
+   "id": "Mitra bisnis kami",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "testi.title",
+   "group": "home-testimonials",
+   "label": "Heading",
+   "kind": "text",
+   "en": "Building Successful Products Together",
+   "id": "Membangun Produk yang Sukses Bersama",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "insights.eyebrow",
+   "group": "home-insights",
+   "label": "Small label",
+   "kind": "line",
+   "en": "Insights and knowledge",
+   "id": "Wawasan dan pengetahuan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "insights.title",
+   "group": "home-insights",
+   "label": "Heading",
+   "kind": "text",
+   "en": "Knowledge for Better Products",
+   "id": "Pengetahuan untuk Produk yang Lebih Baik",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "insights.sub",
+   "group": "home-insights",
+   "label": "Text under the heading",
+   "kind": "text",
+   "en": "Guides on contract manufacturing, product development and packaging.",
+   "id": "Panduan tentang jasa maklon, pengembangan produk, dan kemasan.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "insights.link",
+   "group": "home-insights",
+   "label": "Link text",
+   "kind": "line",
+   "en": "All articles",
+   "id": "Semua artikel",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "cta.title",
+   "group": "cta",
+   "label": "Heading",
+   "kind": "text",
+   "en": "Let's Develop Your Next Product",
+   "id": "Mari Kembangkan Produk Anda Berikutnya",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "cta.lead",
+   "group": "cta",
+   "label": "Text",
+   "kind": "text",
+   "en": "Have a product idea, or looking for a manufacturing partner? Tell us what you need and our team will reply within one business day.",
+   "id": "Punya ide produk, atau sedang mencari mitra produksi? Ceritakan kebutuhan Anda dan tim kami akan membalas dalam satu hari kerja.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "cta.button",
+   "group": "cta",
+   "label": "Button",
+   "kind": "line",
+   "en": "Start Your Consultation",
+   "id": "Mulai Konsultasi",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "footer.desc",
+   "group": "footer",
+   "label": "Description under the brand",
+   "kind": "text",
+   "en": "Food and beverage product development and contract manufacturing.",
+   "id": "Pengembangan produk dan jasa maklon makanan dan minuman.",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "footer.col_services",
+   "group": "footer",
+   "label": "Column title: services",
+   "kind": "line",
+   "en": "Services",
+   "id": "Layanan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "footer.col_products",
+   "group": "footer",
+   "label": "Column title: products",
+   "kind": "line",
+   "en": "Products",
+   "id": "Produk",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "footer.col_company",
+   "group": "footer",
+   "label": "Column title: company",
+   "kind": "line",
+   "en": "Company",
+   "id": "Perusahaan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "footer.rights",
+   "group": "footer",
+   "label": "Copyright line",
+   "kind": "line",
+   "en": "All rights reserved.",
+   "id": "Hak cipta dilindungi.",
+   "hint": "Shown after the year and brand name.",
+   "optional": false
+  },
+  {
+   "key": "footer.privacy",
+   "group": "footer",
+   "label": "Link: privacy policy",
+   "kind": "line",
+   "en": "Privacy Policy",
+   "id": "Kebijakan Privasi",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "footer.terms",
+   "group": "footer",
+   "label": "Link: terms",
+   "kind": "line",
+   "en": "Terms and Conditions",
+   "id": "Syarat dan Ketentuan",
+   "hint": "",
+   "optional": false
+  },
+  {
+   "key": "wa.message",
+   "group": "footer",
+   "label": "WhatsApp button: first message",
+   "kind": "text",
+   "en": "Hello HALUMI, I would like to discuss a product project.",
+   "id": "Halo HALUMI, saya ingin berdiskusi tentang proyek produk.",
+   "hint": "The text that is pre-filled when a visitor taps the green WhatsApp button.",
+   "optional": false
+  }
+ ],
+ "pages": [
+  {
+   "path": "/about/certifications/",
+   "lang": "en",
+   "title": "Certifications",
+   "description": "Certifications and licenses held by HALUMI, with scope and validity.",
+   "h1": "Certifications",
+   "lead": "Compliance you can verify."
+  },
+  {
+   "path": "/about/company-profile/",
+   "lang": "en",
+   "title": "Company Profile",
+   "description": "Company profile of HALUMI: business focus, product categories, services and production capacity.",
+   "h1": "Company Profile",
+   "lead": "The facts about HALUMI in one place."
+  },
+  {
+   "path": "/about/facilities/",
+   "lang": "en",
+   "title": "Our Facilities",
+   "description": "Production areas, machines and laboratory at HALUMI for powdered beverages, coffee, seasoning and herbal products.",
+   "h1": "Our Facilities",
+   "lead": "Where your product is made."
+  },
+  {
+   "path": "/about/",
+   "lang": "en",
+   "title": "About HALUMI",
+   "description": "HALUMI is a food and beverage product development and contract manufacturing partner for brand owners, entrepreneurs and distributors.",
+   "h1": "About HALUMI",
+   "lead": "A product development and manufacturing partner for food and beverage brands."
+  },
+  {
+   "path": "/about/quality-assurance/",
+   "lang": "en",
+   "title": "Quality Assurance",
+   "description": "How HALUMI checks ingredients, production and finished goods, and how batches are traced.",
+   "h1": "Quality Assurance",
+   "lead": "Every batch is compared with the sample you approved."
+  },
+  {
+   "path": "/contact/",
+   "lang": "en",
+   "title": "Contact",
+   "description": "Talk to HALUMI about your food or beverage product. Send a brief by form or WhatsApp and get a reply within one business day.",
+   "h1": "Let's Discuss Your Product",
+   "lead": "Tell us what you want to make. A short brief is enough to start."
+  },
+  {
+   "path": "/how-it-works/",
+   "lang": "en",
+   "title": "How It Works",
+   "description": "The six stages of working with HALUMI, from first consultation to delivery, with minimum order and project requirements.",
+   "h1": "How It Works",
+   "lead": "Six stages, the same order on every project."
+  },
+  {
+   "path": "/id/cara-kerja/",
+   "lang": "id",
+   "title": "Cara Kerja",
+   "description": "Enam tahap bekerja sama dengan HALUMI, dari konsultasi pertama sampai pengiriman, lengkap dengan pesanan minimum dan persyaratan proyek.",
+   "h1": "Cara Kerja",
+   "lead": "Enam tahap, urutannya sama di setiap proyek."
+  },
+  {
+   "path": "/id/",
+   "lang": "id",
+   "title": "HALUMI | Mitra Jasa Maklon Makanan & Minuman",
+   "description": "Pengembangan produk dan jasa maklon minuman serbuk, kopi, bumbu, dan produk herbal dengan merek Anda sendiri.",
+   "h1": null,
+   "lead": null
+  },
+  {
+   "path": "/id/kebijakan-privasi/",
+   "lang": "id",
+   "title": "Kebijakan Privasi",
+   "description": "Cara situs HALUMI menangani informasi pribadi.",
+   "h1": "Kebijakan Privasi",
+   "lead": "Cara situs ini menangani informasi dan bagaimana informasi itu dipakai."
+  },
+  {
+   "path": "/id/kontak/",
+   "lang": "id",
+   "title": "Kontak",
+   "description": "Bicara dengan HALUMI tentang produk makanan atau minuman Anda. Kirim brief lewat formulir atau WhatsApp dan dapatkan balasan dalam satu hari kerja.",
+   "h1": "Mari Diskusikan Produk Anda",
+   "lead": "Ceritakan apa yang ingin Anda buat. Brief singkat sudah cukup untuk memulai."
+  },
+  {
+   "path": "/id/layanan/",
+   "lang": "id",
+   "title": "Layanan Manufaktur",
+   "description": "Pengembangan produk, jasa maklon, private label, OEM dan ODM, serta dukungan kemasan untuk brand makanan dan minuman.",
+   "h1": "Layanan Manufaktur",
+   "lead": "Semua yang ada di antara ide Anda dan produk jadi, dalam satu tempat."
+  },
+  {
+   "path": "/id/layanan/jasa-maklon/",
+   "lang": "id",
+   "title": "Jasa Maklon",
+   "description": "Produksi sesuai spesifikasi dan formula yang sudah Anda setujui.",
+   "h1": "Jasa Maklon",
+   "lead": "Produksi sesuai spesifikasi dan formula yang sudah Anda setujui."
+  },
+  {
+   "path": "/id/layanan/kemasan/",
+   "lang": "id",
+   "title": "Solusi Kemasan",
+   "description": "Saran format sachet, pouch, jar, dan boks, serta persyaratan label.",
+   "h1": "Solusi Kemasan",
+   "lead": "Saran format sachet, pouch, jar, dan boks, serta persyaratan label."
+  },
+  {
+   "path": "/id/layanan/oem-odm/",
+   "lang": "id",
+   "title": "OEM dan ODM",
+   "description": "OEM: kami memproduksi formula Anda. ODM: kami mengembangkan formulanya dan Anda memiliki mereknya.",
+   "h1": "OEM dan ODM",
+   "lead": "OEM: kami memproduksi formula Anda. ODM: kami mengembangkan formulanya dan Anda memiliki mereknya."
+  },
+  {
+   "path": "/id/layanan/pengembangan-produk/",
+   "lang": "id",
+   "title": "Pengembangan Produk",
+   "description": "Konsep, formula, pemilihan bahan baku, dan putaran sampel sampai Anda menyetujui produknya.",
+   "h1": "Pengembangan Produk",
+   "lead": "Konsep, formula, pemilihan bahan baku, dan putaran sampel sampai Anda menyetujui produknya."
+  },
+  {
+   "path": "/id/layanan/private-label/",
+   "lang": "id",
+   "title": "Private Label",
+   "description": "Formula siap pakai dari lini kami, dikemas dengan merek Anda untuk peluncuran yang lebih cepat dan murah.",
+   "h1": "Private Label",
+   "lead": "Formula siap pakai dari lini kami, dikemas dengan merek Anda untuk peluncuran yang lebih cepat dan murah."
+  },
+  {
+   "path": "/id/portofolio/",
+   "lang": "id",
+   "title": "Portofolio",
+   "description": "Produk pilihan yang dikembangkan dan diproduksi HALUMI untuk mitra brand.",
+   "h1": "Portofolio",
+   "lead": "Produk yang sudah kami bawa ke pasar bersama mitra kami."
+  },
+  {
+   "path": "/id/produk/",
+   "lang": "id",
+   "title": "Kategori Produk",
+   "description": "Jasa maklon minuman serbuk, kopi, bumbu dan rempah, serta produk herbal.",
+   "h1": "Kategori Produk",
+   "lead": "Pilih kategori untuk melihat jenis produk, pilihan formula, kemasan, pesanan minimum, dan sampel."
+  },
+  {
+   "path": "/id/syarat-ketentuan/",
+   "lang": "id",
+   "title": "Syarat dan Ketentuan",
+   "description": "Syarat penggunaan situs HALUMI.",
+   "h1": "Syarat dan Ketentuan",
+   "lead": "Ketentuan untuk menggunakan situs ini."
+  },
+  {
+   "path": "/id/tentang-kami/fasilitas/",
+   "lang": "id",
+   "title": "Fasilitas Kami",
+   "description": "Area produksi, mesin, dan laboratorium HALUMI untuk minuman serbuk, kopi, bumbu, dan produk herbal.",
+   "h1": "Fasilitas Kami",
+   "lead": "Tempat produk Anda dibuat."
+  },
+  {
+   "path": "/id/tentang-kami/",
+   "lang": "id",
+   "title": "Tentang HALUMI",
+   "description": "HALUMI adalah mitra pengembangan produk dan jasa maklon makanan dan minuman untuk pemilik brand, pengusaha, dan distributor.",
+   "h1": "Tentang HALUMI",
+   "lead": "Mitra pengembangan produk dan manufaktur untuk brand makanan dan minuman."
+  },
+  {
+   "path": "/id/tentang-kami/jaminan-mutu/",
+   "lang": "id",
+   "title": "Jaminan Mutu",
+   "description": "Cara HALUMI memeriksa bahan baku, produksi, dan barang jadi, serta bagaimana batch dilacak.",
+   "h1": "Jaminan Mutu",
+   "lead": "Setiap batch dibandingkan dengan sampel yang Anda setujui."
+  },
+  {
+   "path": "/id/tentang-kami/profil-perusahaan/",
+   "lang": "id",
+   "title": "Profil Perusahaan",
+   "description": "Profil perusahaan HALUMI: fokus bisnis, kategori produk, layanan, dan kapasitas produksi.",
+   "h1": "Profil Perusahaan",
+   "lead": "Fakta tentang HALUMI dalam satu halaman."
+  },
+  {
+   "path": "/id/tentang-kami/sertifikasi/",
+   "lang": "id",
+   "title": "Sertifikasi",
+   "description": "Sertifikasi dan perizinan yang dimiliki HALUMI, lengkap dengan ruang lingkup dan masa berlaku.",
+   "h1": "Sertifikasi",
+   "lead": "Kepatuhan yang bisa Anda verifikasi."
+  },
+  {
+   "path": "/id/wawasan/",
+   "lang": "id",
+   "title": "Wawasan",
+   "description": "Panduan tentang jasa maklon, pengembangan produk, produksi makanan dan minuman, dan kemasan dari HALUMI.",
+   "h1": "Wawasan",
+   "lead": "Pengetahuan untuk produk yang lebih baik."
+  },
+  {
+   "path": "/",
+   "lang": "en",
+   "title": "HALUMI | Food & Beverage Contract Manufacturing Partner",
+   "description": "Product development and contract manufacturing for powdered beverages, coffee, seasoning and herbal products under your own brand.",
+   "h1": null,
+   "lead": null
+  },
+  {
+   "path": "/insights/",
+   "lang": "en",
+   "title": "Insights",
+   "description": "Guides on contract manufacturing, product development, food and beverage production and packaging from HALUMI.",
+   "h1": "Insights",
+   "lead": "Knowledge for better products."
+  },
+  {
+   "path": "/portfolio/",
+   "lang": "en",
+   "title": "Portfolio",
+   "description": "Selected products HALUMI has developed and manufactured for brand partners.",
+   "h1": "Portfolio",
+   "lead": "Products we have brought to market with our partners."
+  },
+  {
+   "path": "/privacy-policy/",
+   "lang": "en",
+   "title": "Privacy Policy",
+   "description": "How the HALUMI website handles personal information.",
+   "h1": "Privacy Policy",
+   "lead": "How this website handles information and how it may be used."
+  },
+  {
+   "path": "/products/",
+   "lang": "en",
+   "title": "Product Categories",
+   "description": "Contract manufacturing for powdered beverages, coffee, seasoning and spices, and herbal products.",
+   "h1": "Product Categories",
+   "lead": "Choose a category to see product types, formula options, packaging, minimum order and sampling."
+  },
+  {
+   "path": "/services/contract-manufacturing/",
+   "lang": "en",
+   "title": "Contract Manufacturing",
+   "description": "Production to your specification and your approved formula.",
+   "h1": "Contract Manufacturing",
+   "lead": "Production to your specification and your approved formula."
+  },
+  {
+   "path": "/services/",
+   "lang": "en",
+   "title": "Manufacturing Services",
+   "description": "Product development, contract manufacturing, private label, OEM and ODM, and packaging support for food and beverage brands.",
+   "h1": "Manufacturing Services",
+   "lead": "Everything between your idea and a finished product, in one place."
+  },
+  {
+   "path": "/services/oem-odm/",
+   "lang": "en",
+   "title": "OEM and ODM",
+   "description": "OEM: we produce your formula. ODM: we develop the formula and you own the brand.",
+   "h1": "OEM and ODM",
+   "lead": "OEM: we produce your formula. ODM: we develop the formula and you own the brand."
+  },
+  {
+   "path": "/services/packaging/",
+   "lang": "en",
+   "title": "Packaging Solutions",
+   "description": "Advice on sachet, pouch, jar and box formats, plus label requirements.",
+   "h1": "Packaging Solutions",
+   "lead": "Advice on sachet, pouch, jar and box formats, plus label requirements."
+  },
+  {
+   "path": "/services/private-label/",
+   "lang": "en",
+   "title": "Private Label Manufacturing",
+   "description": "Ready formulas from our range, packed under your brand for a faster, lower-cost launch.",
+   "h1": "Private Label Manufacturing",
+   "lead": "Ready formulas from our range, packed under your brand for a faster, lower-cost launch."
+  },
+  {
+   "path": "/services/product-development/",
+   "lang": "en",
+   "title": "Product Development",
+   "description": "Concept, formula, ingredient selection and sample rounds until you approve the product.",
+   "h1": "Product Development",
+   "lead": "Concept, formula, ingredient selection and sample rounds until you approve the product."
+  },
+  {
+   "path": "/terms/",
+   "lang": "en",
+   "title": "Terms and Conditions",
+   "description": "Terms for using the HALUMI website.",
+   "h1": "Terms and Conditions",
+   "lead": "The terms for using this website."
+  }
+ ],
+ "default_brand": "HALUMI"
+}

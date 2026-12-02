@@ -6,13 +6,36 @@ import id_content as C
 
 OUT = str(C.K.OUT)
 DOMAIN = C.K.DOMAIN
+BRAND = C.K.BRAND
 PUB_DATE = '2026-11-10'
 E = html.escape
+import sitetext as ST
+LANG = 'id'
+def T(key):
+    """Editable text, escaped for use inside HTML."""
+    return html.escape(ST.raw(key, LANG), quote=False)
+def Tr(key):
+    """Editable text, plain."""
+    return ST.raw(key, LANG)
+def sh(eyebrow_key, title_key, sub_key=None):
+    sub = f'<p>{T(sub_key)}</p>' if sub_key and Tr(sub_key) else ''
+    return f'<div class="section-head"><div class="eyebrow">{T(eyebrow_key)}</div><h2>{T(title_key)}</h2>{sub}</div>'
+def tags_html():
+    return ''.join(f'<span>{html.escape(x, quote=False)}</span>' for x in ST.lines('hero.tags', LANG))
+def badges_html():
+    return ''.join(f'<span class="badge">{html.escape(x, quote=False)}</span>' for x in ST.lines('quality.badges', LANG))
+def note_html(key):
+    return f'<p class="note">{T(key)}</p>' if Tr(key) else ''
+def brand_link(href):
+    if C.K.LOGO_URL:
+        return f'<a class="brand has-logo" href="{href}"><img class="brand-logo" src="{C.K.LOGO_URL}" alt="{html.escape(C.K.BRAND)}" height="40"></a>'
+    return f'<a class="brand" href="{href}">{html.escape(C.K.BRAND)}</a>'
+
 CURRENT = ['']
 WRITTEN = []
 
-NAV = [('Beranda', '/id/'), ('Tentang', '/id/tentang-kami/'), ('Layanan', '/id/layanan/'), ('Produk', '/id/produk/'),
-       ('Portofolio', '/id/portofolio/'), ('Wawasan', '/id/wawasan/'), ('Kontak', '/id/kontak/')]
+NAV = [(T('nav.home'), '/id/'), (T('nav.about'), '/id/tentang-kami/'), (T('nav.services'), '/id/layanan/'), (T('nav.products'), '/id/produk/'),
+       (T('nav.portfolio'), '/id/portofolio/'), (T('nav.insights'), '/id/wawasan/'), (T('nav.contact'), '/id/kontak/')]
 CATS = C.CATS
 CAT_BY_EN = {c['en']: c for c in CATS}
 
@@ -28,7 +51,7 @@ def write(path, content):
 # ---------------- layout ----------------
 def head(title, desc, path, extra=''):
     CURRENT[0] = path
-    full = title if title.startswith('HALUMI') else title + ' | HALUMI'
+    full = title if title.startswith(BRAND) else title + ' | ' + BRAND
     url = DOMAIN + path
     en = REVERSE.get(path)
     alt = ''
@@ -48,7 +71,7 @@ def head(title, desc, path, extra=''):
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:site_name" content="HALUMI">
+<meta property="og:site_name" content="{E(BRAND)}">
 <meta property="og:locale" content="id_ID">
 <meta name="theme-color" content="#FAF3E0">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -76,11 +99,11 @@ def header(nav_path):
         links += f'<a href="{href}"{cur}>{label}</a>\n'
     return f'''<header class="site-header">
 <div class="container header-bar">
-<a class="brand" href="/id/">HALUMI</a>
+{brand_link('/id/')}
 <nav class="nav" id="site-nav" aria-label="Navigasi utama">
-{links}<a class="btn btn-primary nav-cta" href="/id/kontak/">Hubungi Kami</a></nav>
+{links}<a class="btn btn-primary nav-cta" href="/id/kontak/">{T('header.cta')}</a></nav>
 <div class="header-tools">
-{lang_switch(CURRENT[0])}<a class="btn btn-primary header-cta" href="/id/kontak/">Hubungi Kami</a>
+{lang_switch(CURRENT[0])}<a class="btn btn-primary header-cta" href="/id/kontak/">{T('header.cta')}</a>
 <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button"><span class="bars" aria-hidden="true"></span><span class="nav-label">Menu</span></button>
 </div>
 </div>
@@ -94,15 +117,15 @@ def footer():
 <footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
-<div><div class="footer-brand">HALUMI</div><p style="font-size:15px;max-width:320px">Pengembangan produk dan jasa maklon makanan dan minuman.</p></div>
-<div><strong>Layanan</strong><a href="/id/layanan/pengembangan-produk/">Pengembangan Produk</a><a href="/id/layanan/jasa-maklon/">Jasa Maklon</a><a href="/id/layanan/private-label/">Private Label</a><a href="/id/layanan/oem-odm/">OEM dan ODM</a><a href="/id/layanan/kemasan/">Solusi Kemasan</a></div>
-<div><strong>Produk</strong>{cat_links}</div>
-<div><strong>Perusahaan</strong><a href="/id/tentang-kami/">Tentang Kami</a><a href="/id/tentang-kami/fasilitas/">Fasilitas</a><a href="/id/tentang-kami/jaminan-mutu/">Jaminan Mutu</a><a href="/id/tentang-kami/sertifikasi/">Sertifikasi</a><a href="/id/cara-kerja/">Cara Kerja</a><a href="/id/portofolio/">Portofolio</a><a href="/id/wawasan/">Wawasan</a><a href="/id/kontak/">Kontak</a></div>
+<div><div class="footer-brand">{E(BRAND)}</div><p style="font-size:15px;max-width:320px">{T('footer.desc')}</p></div>
+<div><strong>{T('footer.col_services')}</strong><a href="/id/layanan/pengembangan-produk/">Pengembangan Produk</a><a href="/id/layanan/jasa-maklon/">Jasa Maklon</a><a href="/id/layanan/private-label/">Private Label</a><a href="/id/layanan/oem-odm/">OEM dan ODM</a><a href="/id/layanan/kemasan/">Solusi Kemasan</a></div>
+<div><strong>{T('footer.col_products')}</strong>{cat_links}</div>
+<div><strong>{T('footer.col_company')}</strong><a href="/id/tentang-kami/">Tentang Kami</a><a href="/id/tentang-kami/fasilitas/">Fasilitas</a><a href="/id/tentang-kami/jaminan-mutu/">Jaminan Mutu</a><a href="/id/tentang-kami/sertifikasi/">Sertifikasi</a><a href="/id/cara-kerja/">Cara Kerja</a><a href="/id/portofolio/">Portofolio</a><a href="/id/wawasan/">Wawasan</a><a href="/id/kontak/">Kontak</a></div>
 </div>
-<div class="footer-bottom"><span>&copy; <span id="year">2026</span> HALUMI. Hak cipta dilindungi.</span><span><a href="/id/kebijakan-privasi/" style="display:inline">Kebijakan Privasi</a> &nbsp;|&nbsp; <a href="/id/syarat-ketentuan/" style="display:inline">Syarat dan Ketentuan</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Pengaturan cookie</a></span></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> {E(BRAND)}. {T('footer.rights')}</span><span><a href="/id/kebijakan-privasi/" style="display:inline">{T('footer.privacy')}</a> &nbsp;|&nbsp; <a href="/id/syarat-ketentuan/" style="display:inline">{T('footer.terms')}</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Pengaturan cookie</a></span></div>
 </div>
 </footer>
-<a class="wa-float" data-wa="Halo HALUMI, saya ingin berdiskusi tentang proyek produk." href="#" aria-label="Chat lewat WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
+<a class="wa-float" data-wa="{E(Tr('wa.message'))}" href="#" aria-label="Chat lewat WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
@@ -180,13 +203,14 @@ def article_cards(items=None, limit=None):
 </a>
 ''' for a in items)
 
-def cta_band(title='Mari Kembangkan Produk Anda Berikutnya', cat_en=None):
+def cta_band(title=None, cat_en=None):
+    title = title or Tr('cta.title')
     qs = f'?category={quote(cat_en)}' if cat_en else ''
     return f'''<section class="section mid">
 <div class="container stack" style="align-items:flex-start">
 <h2>{E(title)}</h2>
-<p class="lead">Punya ide produk, atau sedang mencari mitra produksi? Ceritakan kebutuhan Anda dan tim kami akan membalas dalam satu hari kerja.</p>
-<a class="btn btn-accent" href="/id/kontak/{qs}">Mulai Konsultasi</a>
+<p class="lead">{T('cta.lead')}</p>
+<a class="btn btn-accent" href="/id/kontak/{qs}">{T('cta.button')}</a>
 </div>
 </section>
 '''
@@ -206,30 +230,30 @@ def inner(path, title, desc, crumbs, h1, lead, body, ld='', nav=None, cta=None):
 # ================= Home =================
 org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "HALUMI", "url": DOMAIN + '/id/',
                   "description": "Mitra pengembangan produk dan jasa maklon makanan dan minuman."}, ensure_ascii=False)
-home = head('HALUMI | Mitra Jasa Maklon Makanan & Minuman',
+home = head(BRAND + ' | Mitra Jasa Maklon Makanan & Minuman',
             'Pengembangan produk dan jasa maklon minuman serbuk, kopi, bumbu, dan produk herbal dengan merek Anda sendiri.',
             '/id/', f'<script type="application/ld+json">{org}</script>\n') + header('/id/') + f'''
 <section class="hero">
 <div class="container hero-grid">
 <div class="stack hero-copy">
-<div class="eyebrow">Jasa Maklon Makanan &amp; Minuman</div>
-<h1>Membangun Produk Lebih Baik. Memproduksi Visi Brand Anda.</h1>
-<p class="lead">HALUMI adalah mitra Anda untuk pengembangan produk dan jasa maklon makanan dan minuman. Kami membawa ide Anda dari formula sampai produk jadi yang siap dipasarkan.</p>
-<div class="hero-actions"><a class="btn btn-accent" href="/id/kontak/">Diskusikan Proyek Anda</a><a class="btn btn-outline" href="/id/produk/">Lihat Kemampuan Kami</a></div>
-<div class="hero-tags"><span>Minuman Serbuk</span><span>Kopi</span><span>Bumbu &amp; Rempah</span><span>Herbal</span></div>
+<div class="eyebrow">{T('hero.eyebrow')}</div>
+<h1>{T('hero.title')}</h1>
+<p class="lead">{T('hero.lead')}</p>
+<div class="hero-actions"><a class="btn btn-accent" href="/id/kontak/">{T('hero.btn1')}</a><a class="btn btn-outline" href="/id/produk/">{T('hero.btn2')}</a></div>
+<div class="hero-tags">{tags_html()}</div>
 </div>
 <div class="hero-visual"><span class="cap c1" aria-hidden="true"></span><span class="cap c2" aria-hidden="true"></span><span class="cap c3" aria-hidden="true"></span>
 <div class="brief">
-<div class="brief-head"><strong>Contoh brief proyek</strong><span class="chip">Contoh</span></div>
+<div class="brief-head"><strong>{T('brief.title')}</strong><span class="chip">{T('brief.chip')}</span></div>
 <dl>
-<div><dt>Produk</dt><dd>Premix Latte Matcha</dd></div>
-<div><dt>Kategori</dt><dd>Minuman Serbuk</dd></div>
-<div><dt>Format</dt><dd>Sachet, 25 g neto</dd></div>
-<div><dt>Batch pertama</dt><dd>1.000 kg</dd></div>
-<div><dt>Sampel siap</dt><dd>7 sampai 10 hari kerja</dd></div>
-<div><dt>Harga indikatif</dt><dd>mulai Rp 2.900 / sachet</dd></div>
+<div><dt>Produk</dt><dd>{T('brief.product')}</dd></div>
+<div><dt>Kategori</dt><dd>{T('brief.category')}</dd></div>
+<div><dt>Format</dt><dd>{T('brief.format')}</dd></div>
+<div><dt>Batch pertama</dt><dd>{T('brief.batch')}</dd></div>
+<div><dt>Sampel siap</dt><dd>{T('brief.sample')}</dd></div>
+<div><dt>Harga indikatif</dt><dd>{T('brief.price')}</dd></div>
 </dl>
-<a class="btn btn-primary" href="/id/kontak/?category=Powdered%20Beverage">Minta penawaran serupa</a>
+<a class="btn btn-primary" href="/id/kontak/?category=Powdered%20Beverage">{T('brief.button')}</a>
 </div>
 </div>
 </div>
@@ -242,11 +266,11 @@ home = head('HALUMI | Mitra Jasa Maklon Makanan & Minuman',
 <section class="section">
 <div class="container split">
 <div class="stack">
-<div class="eyebrow">Tentang perusahaan</div>
-<h2>Lebih dari Sekadar Pabrik. Mitra Pengembangan Produk Anda.</h2>
-<p>Kebanyakan pabrik maklon menjual kapasitas. HALUMI juga membawa formulasi, sampel, kontrol mutu, dan dukungan kemasan, sehingga Anda bisa meluncurkan produk dengan merek sendiri tanpa membangun pabrik.</p>
-<p>Kami bekerja dengan pengusaha yang memulai brand pertamanya, pemilik brand yang menambah lini produk, dan distributor yang membutuhkan mitra produksi yang andal.</p>
-<a class="link-arrow" href="/id/tentang-kami/">Tentang HALUMI &rarr;</a>
+<div class="eyebrow">{T('intro.eyebrow')}</div>
+<h2>{T('intro.title')}</h2>
+<p>{T('intro.p1')}</p>
+<p>{T('intro.p2')}</p>
+<a class="link-arrow" href="/id/tentang-kami/">{T('intro.link')} &rarr;</a>
 </div>
 {ph('production floor', 'tall')}
 </div>
@@ -254,34 +278,34 @@ home = head('HALUMI | Mitra Jasa Maklon Makanan & Minuman',
 
 <section class="section white">
 <div class="container">
-{section_head('Kemampuan manufaktur', 'Keahlian Manufaktur Kami', 'Empat kategori produk, masing-masing dengan halaman sendiri tentang formula, pilihan kemasan, pesanan minimum, dan sampel.')}
+{sh('expertise.eyebrow', 'expertise.title', 'expertise.sub')}
 <div class="grid-4">{cat_cards()}</div>
 </div>
 </section>
 
 <section class="section dark">
 <div class="container">
-{section_head('Mengapa HALUMI', 'Mitra yang Tepat untuk Produk Anda Berikutnya')}
+{sh('why.eyebrow', 'why.title')}
 <div class="grid-4">
-<div class="card"><h3>Pengembangan produk</h3><p>Formulasi, penyesuaian rasa, dan putaran sampel ditangani tim R&amp;D kami.</p></div>
-<div class="card"><h3>Manufaktur</h3><p>Lini pencampuran, pengisian, dan penyegelan yang ukurannya pas untuk startup dan brand yang bertumbuh.</p></div>
-<div class="card"><h3>Kontrol mutu</h3><p>Pemeriksaan batch terhadap spesifikasi yang Anda setujui, dengan catatan untuk setiap produksi.</p></div>
-<div class="card"><h3>Solusi kemasan</h3><p>Bantuan memilih pouch, sachet, atau jar, plus panduan label dan desain.</p></div>
+<div class="card"><h3>{T('why.c1t')}</h3><p>{T('why.c1d')}</p></div>
+<div class="card"><h3>{T('why.c2t')}</h3><p>{T('why.c2d')}</p></div>
+<div class="card"><h3>{T('why.c3t')}</h3><p>{T('why.c3d')}</p></div>
+<div class="card"><h3>{T('why.c4t')}</h3><p>{T('why.c4d')}</p></div>
 </div>
 </div>
 </section>
 
 <section class="section">
 <div class="container">
-{section_head('Proses manufaktur', 'Dari Ide Anda sampai Produk Jadi', 'Enam tahap dengan urutan yang sama di setiap proyek. Waktu umum dari konsultasi pertama sampai pengiriman adalah 5 sampai 8 minggu.')}
+{sh('process.eyebrow', 'process.title', 'process.sub')}
 {steps_html()}
-<p style="margin-top:24px"><a class="link-arrow" href="/id/cara-kerja/">Lihat proses lengkap &rarr;</a></p>
+<p style="margin-top:24px"><a class="link-arrow" href="/id/cara-kerja/">{T('process.link')} &rarr;</a></p>
 </div>
 </section>
 
 <section class="section white">
 <div class="container">
-{section_head('Pesanan minimum dan harga indikatif', 'Ketahui Angkanya Sebelum Menghubungi Kami', 'Titik awal yang jelas membantu pembeli serius mengambil keputusan lebih cepat. Harga akhir tergantung formula, bahan baku, kemasan, dan volume.')}
+{sh('pricing.eyebrow', 'pricing.title', 'pricing.sub')}
 {price_table()}
 </div>
 </section>
@@ -290,26 +314,26 @@ home = head('HALUMI | Mitra Jasa Maklon Makanan & Minuman',
 <div class="container split">
 {ph('qc laboratory', 'tall')}
 <div class="stack">
-<div class="eyebrow">Fasilitas dan jaminan mutu</div>
-<h2>Mutu Dimulai di Balik Layar</h2>
-<p>Setiap batch diperiksa terhadap spesifikasi yang Anda setujui: kadar air, ukuran partikel, rasa, berat neto, dan segel kemasan sebelum meninggalkan pabrik.</p>
-<div class="badges"><span class="badge">BPOM</span><span class="badge">Halal</span><span class="badge">HACCP</span><span class="badge">ISO 22000</span></div>
-<p class="note">Lencana ini hanya placeholder. Tampilkan hanya sertifikat yang benar-benar dimiliki perusahaan, lengkap dengan masa berlakunya.</p>
+<div class="eyebrow">{T('quality.eyebrow')}</div>
+<h2>{T('quality.title')}</h2>
+<p>{T('quality.text')}</p>
+<div class="badges">{badges_html()}</div>
+{note_html('quality.note')}
 </div>
 </div>
 </section>
 
 <section class="section white">
 <div class="container">
-{section_head('Portofolio pilihan', 'Produk yang Sudah Kami Bawa ke Pasar')}
+{sh('portfolio.eyebrow', 'portfolio.title')}
 <div class="grid-4">{project_cards()}</div>
-<p style="margin-top:24px"><a class="link-arrow" href="/id/portofolio/">Lihat semua proyek &rarr;</a></p>
+<p style="margin-top:24px"><a class="link-arrow" href="/id/portofolio/">{T('portfolio.link')} &rarr;</a></p>
 </div>
 </section>
 
 <section class="section">
 <div class="container">
-{section_head('Mitra bisnis kami', 'Membangun Produk yang Sukses Bersama')}
+{sh('testi.eyebrow', 'testi.title')}
 <div class="grid-2">
 {testimonials_html()}
 </div>
@@ -318,9 +342,9 @@ home = head('HALUMI | Mitra Jasa Maklon Makanan & Minuman',
 
 <section class="section white">
 <div class="container">
-{section_head('Wawasan dan pengetahuan', 'Pengetahuan untuk Produk yang Lebih Baik', 'Panduan tentang jasa maklon, pengembangan produk, dan kemasan.')}
+{sh('insights.eyebrow', 'insights.title', 'insights.sub')}
 <div class="grid-3">{article_cards(limit=3)}</div>
-<p style="margin-top:24px"><a class="link-arrow" href="/id/wawasan/">Semua artikel &rarr;</a></p>
+<p style="margin-top:24px"><a class="link-arrow" href="/id/wawasan/">{T('insights.link')} &rarr;</a></p>
 </div>
 </section>
 ''' + cta_band() + footer()

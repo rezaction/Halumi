@@ -19,6 +19,10 @@ DOMAIN = SETTINGS['domain'].rstrip('/')
 BRAND = SETTINGS.get('brand', 'HALUMI')
 WA = re.sub(r'\D', '', SETTINGS['whatsapp'])
 DEMO = SETTINGS.get('demo', {}).get('enabled', True)
+# Optional logo image (uploaded in the dashboard). Empty = the brand name is shown as text.
+_logo = (SETTINGS.get('logo') or '').strip().lstrip('/')
+LOGO_SRC = ROOT / _logo if _logo and (ROOT / _logo).is_file() else None
+LOGO_URL = ('/assets/img/brand-logo' + LOGO_SRC.suffix.lower()) if LOGO_SRC else ''
 
 PHOTO_SLOTS = _read(CONTENT / 'photos.json')['slots']
 PHOTO_LABEL_ID = {s['key']: s.get('label_id') or s['key'] for s in PHOTO_SLOTS}

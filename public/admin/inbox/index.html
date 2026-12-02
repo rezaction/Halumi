@@ -30,10 +30,14 @@
   .primary{background:var(--primary);color:#fff;border-color:var(--primary)}
   .danger{color:#9B1C1C}
   #state{color:var(--muted);padding:24px 0;text-align:center}
+  .embed header{display:none}.embed{background:transparent}
+  .embed main{padding-top:12px}
+  .embed .csv{display:inline-block}
 </style>
 </head>
 <body>
-<header><h1>Inquiry inbox</h1><a href="/admin/">Dashboard home</a><a href="/admin/cms/">Edit content</a><a href="/api/admin/inquiries?format=csv">Export CSV</a></header>
+<script>if(/[?&]embed=1/.test(location.search))document.body.className="embed";</script>
+<header id="top"><h1>Inquiry inbox</h1><a href="/admin/">Dashboard home</a><a href="/api/admin/inquiries?format=csv">Export CSV</a></header>
 <main>
   <div class="bar" id="filters" role="group" aria-label="Filter by status"></div>
   <div class="bar"><input type="search" id="q" placeholder="Search name, number, message" aria-label="Search"></div>

@@ -24,11 +24,33 @@ STEPS = [
 ]
 
 E = html.escape
+import sitetext as ST
+LANG = 'en'
+def T(key):
+    """Editable text, escaped for use inside HTML."""
+    return html.escape(ST.raw(key, LANG), quote=False)
+def Tr(key):
+    """Editable text, plain."""
+    return ST.raw(key, LANG)
+def sh(eyebrow_key, title_key, sub_key=None):
+    sub = f'<p>{T(sub_key)}</p>' if sub_key and Tr(sub_key) else ''
+    return f'<div class="section-head"><div class="eyebrow">{T(eyebrow_key)}</div><h2>{T(title_key)}</h2>{sub}</div>'
+def tags_html():
+    return ''.join(f'<span>{html.escape(x, quote=False)}</span>' for x in ST.lines('hero.tags', LANG))
+def badges_html():
+    return ''.join(f'<span class="badge">{html.escape(x, quote=False)}</span>' for x in ST.lines('quality.badges', LANG))
+def note_html(key):
+    return f'<p class="note">{T(key)}</p>' if Tr(key) else ''
+def brand_link(href):
+    if K.LOGO_URL:
+        return f'<a class="brand has-logo" href="{href}"><img class="brand-logo" src="{K.LOGO_URL}" alt="{html.escape(K.BRAND)}" height="40"></a>'
+    return f'<a class="brand" href="{href}">{html.escape(K.BRAND)}</a>'
+
 
 def wa_link(msg):
     return 'https://wa.me/%s?text=%s' % (WA, quote(msg))
 
-NAV = [('Home', '/'), ('About', '/about/'), ('Services', '/services/'), ('Products', '/products/'), ('Portfolio', '/portfolio/'), ('Insights', '/insights/'), ('Contact', '/contact/')]
+NAV = [(T('nav.home'), '/'), (T('nav.about'), '/about/'), (T('nav.services'), '/services/'), (T('nav.products'), '/products/'), (T('nav.portfolio'), '/portfolio/'), (T('nav.insights'), '/insights/'), (T('nav.contact'), '/contact/')]
 
 PROJECTS = K.PROJECTS_EN
 CAT_SLUG = {c['name']: c['slug'] for c in CATS}
@@ -60,7 +82,7 @@ CURRENT = ['']
 
 def head(title, desc, path, extra=''):
     CURRENT[0] = path
-    full = title if title.startswith('HALUMI') else title + ' | HALUMI'
+    full = title if title.startswith(BRAND) else title + ' | ' + BRAND
     url = DOMAIN + path
     return f'''<!doctype html>
 <html lang="en">
@@ -74,7 +96,7 @@ def head(title, desc, path, extra=''):
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:site_name" content="HALUMI">
+<meta property="og:site_name" content="{E(BRAND)}">
 <meta name="theme-color" content="#FAF3E0">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -94,11 +116,11 @@ def header(path):
         links += f'<a href="{href}"{cur}>{label}</a>\n'
     return f'''<header class="site-header">
 <div class="container header-bar">
-<a class="brand" href="/">HALUMI</a>
+{brand_link('/')}
 <nav class="nav" id="site-nav" aria-label="Main">
-{links}<a class="btn btn-primary nav-cta" href="/contact/">Let's Talk</a></nav>
+{links}<a class="btn btn-primary nav-cta" href="/contact/">{T('header.cta')}</a></nav>
 <div class="header-tools">
-{lang_switch(CURRENT[0])}<a class="btn btn-primary header-cta" href="/contact/">Let's Talk</a>
+{lang_switch(CURRENT[0])}<a class="btn btn-primary header-cta" href="/contact/">{T('header.cta')}</a>
 <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button"><span class="bars" aria-hidden="true"></span><span class="nav-label">Menu</span></button>
 </div>
 </div>
@@ -112,15 +134,15 @@ def footer():
 <footer class="site-footer">
 <div class="container">
 <div class="footer-grid">
-<div><div class="footer-brand">HALUMI</div><p style="font-size:15px;max-width:320px">Food and beverage product development and contract manufacturing.</p></div>
-<div><strong>Services</strong><a href="/services/product-development/">Product Development</a><a href="/services/contract-manufacturing/">Contract Manufacturing</a><a href="/services/private-label/">Private Label</a><a href="/services/oem-odm/">OEM and ODM</a><a href="/services/packaging/">Packaging Solutions</a></div>
-<div><strong>Products</strong>{cat_links}</div>
-<div><strong>Company</strong><a href="/about/">About</a><a href="/about/facilities/">Facilities</a><a href="/about/quality-assurance/">Quality Assurance</a><a href="/about/certifications/">Certifications</a><a href="/how-it-works/">How It Works</a><a href="/portfolio/">Portfolio</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a></div>
+<div><div class="footer-brand">{E(BRAND)}</div><p style="font-size:15px;max-width:320px">{T('footer.desc')}</p></div>
+<div><strong>{T('footer.col_services')}</strong><a href="/services/product-development/">Product Development</a><a href="/services/contract-manufacturing/">Contract Manufacturing</a><a href="/services/private-label/">Private Label</a><a href="/services/oem-odm/">OEM and ODM</a><a href="/services/packaging/">Packaging Solutions</a></div>
+<div><strong>{T('footer.col_products')}</strong>{cat_links}</div>
+<div><strong>{T('footer.col_company')}</strong><a href="/about/">About</a><a href="/about/facilities/">Facilities</a><a href="/about/quality-assurance/">Quality Assurance</a><a href="/about/certifications/">Certifications</a><a href="/how-it-works/">How It Works</a><a href="/portfolio/">Portfolio</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a></div>
 </div>
-<div class="footer-bottom"><span>&copy; <span id="year">2026</span> HALUMI. All rights reserved.</span><span><a href="/privacy-policy/" style="display:inline">Privacy Policy</a> &nbsp;|&nbsp; <a href="/terms/" style="display:inline">Terms and Conditions</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Cookie settings</a></span></div>
+<div class="footer-bottom"><span>&copy; <span id="year">2026</span> {E(BRAND)}. {T('footer.rights')}</span><span><a href="/privacy-policy/" style="display:inline">{T('footer.privacy')}</a> &nbsp;|&nbsp; <a href="/terms/" style="display:inline">{T('footer.terms')}</a> <a href="#" data-consent-reset hidden style="display:inline">&nbsp;|&nbsp; Cookie settings</a></span></div>
 </div>
 </footer>
-<a class="wa-float" data-wa="Hello HALUMI, I would like to discuss a product project." href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
+<a class="wa-float" data-wa="{E(Tr('wa.message'))}" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" stroke="none" d="M9.2 7.8c-.3 0-.6.1-.8.4-.5.6-.8 1.3-.5 2.4.6 2.3 2.7 4.4 5 5.1 1 .3 1.8 0 2.4-.6.3-.3.3-.6.1-.9l-1.3-.9c-.2-.2-.5-.1-.7.1l-.5.6c-1.2-.5-2.2-1.5-2.7-2.7l.6-.5c.2-.2.3-.5.1-.7l-.9-1.4c-.1-.2-.4-.3-.6-.3z"/></svg></a>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
@@ -181,13 +203,14 @@ def price_table(extra_note=True):
 def steps_html():
     return '<div class="steps">' + ''.join(f'<div class="step"><small>Step {n}</small><h3>{t}</h3><p>{d}</p><em>{w}</em></div>' for n, t, d, w in STEPS) + '</div>'
 
-def cta_band(title='Let\'s Develop Your Next Product', cat=None):
+def cta_band(title=None, cat=None):
+    title = title or Tr('cta.title')
     qs = f'?category={quote(cat)}' if cat else ''
     return f'''<section class="section mid">
 <div class="container stack" style="align-items:flex-start">
 <h2>{E(title)}</h2>
-<p class="lead">Have a product idea, or looking for a manufacturing partner? Tell us what you need and our team will reply within one business day.</p>
-<a class="btn btn-accent" href="/contact/{qs}">Start Your Consultation</a>
+<p class="lead">{T('cta.lead')}</p>
+<a class="btn btn-accent" href="/contact/{qs}">{T('cta.button')}</a>
 </div>
 </section>
 '''
@@ -202,30 +225,30 @@ pages = ['/']
 # ---------------- Home ----------------
 org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "HALUMI", "url": DOMAIN,
                   "description": "Food and beverage product development and contract manufacturing partner."}, ensure_ascii=False)
-home = head('HALUMI | Food & Beverage Contract Manufacturing Partner',
+home = head(BRAND + ' | Food & Beverage Contract Manufacturing Partner',
             'Product development and contract manufacturing for powdered beverages, coffee, seasoning and herbal products under your own brand.',
             '/', f'<script type="application/ld+json">{org}</script>\n') + header('/') + f'''
 <section class="hero">
 <div class="container hero-grid">
 <div class="stack hero-copy">
-<div class="eyebrow">Food &amp; Beverage Contract Manufacturing</div>
-<h1>Building Better Products. Manufacturing Your Brand's Vision.</h1>
-<p class="lead">HALUMI is your partner for food and beverage product development and contract manufacturing. We take your idea from formula to a finished product that is ready for the shelf.</p>
-<div class="hero-actions"><a class="btn btn-accent" href="/contact/">Discuss Your Project</a><a class="btn btn-outline" href="/products/">Explore Capabilities</a></div>
-<div class="hero-tags"><span>Powdered Beverage</span><span>Coffee</span><span>Seasoning &amp; Spices</span><span>Herbal</span></div>
+<div class="eyebrow">{T('hero.eyebrow')}</div>
+<h1>{T('hero.title')}</h1>
+<p class="lead">{T('hero.lead')}</p>
+<div class="hero-actions"><a class="btn btn-accent" href="/contact/">{T('hero.btn1')}</a><a class="btn btn-outline" href="/products/">{T('hero.btn2')}</a></div>
+<div class="hero-tags">{tags_html()}</div>
 </div>
 <div class="hero-visual"><span class="cap c1" aria-hidden="true"></span><span class="cap c2" aria-hidden="true"></span><span class="cap c3" aria-hidden="true"></span>
 <div class="brief">
-<div class="brief-head"><strong>Sample project brief</strong><span class="chip">Example</span></div>
+<div class="brief-head"><strong>{T('brief.title')}</strong><span class="chip">{T('brief.chip')}</span></div>
 <dl>
-<div><dt>Product</dt><dd>Matcha Latte Premix</dd></div>
-<div><dt>Category</dt><dd>Powdered Beverage</dd></div>
-<div><dt>Format</dt><dd>Sachet, 25 g net</dd></div>
-<div><dt>First batch</dt><dd>1,000 kg</dd></div>
-<div><dt>Sample ready</dt><dd>7 to 10 working days</dd></div>
-<div><dt>Indicative price</dt><dd>from Rp 2.900 / sachet</dd></div>
+<div><dt>Product</dt><dd>{T('brief.product')}</dd></div>
+<div><dt>Category</dt><dd>{T('brief.category')}</dd></div>
+<div><dt>Format</dt><dd>{T('brief.format')}</dd></div>
+<div><dt>First batch</dt><dd>{T('brief.batch')}</dd></div>
+<div><dt>Sample ready</dt><dd>{T('brief.sample')}</dd></div>
+<div><dt>Indicative price</dt><dd>{T('brief.price')}</dd></div>
 </dl>
-<a class="btn btn-primary" href="/contact/?category=Powdered%20Beverage">Request a similar quote</a>
+<a class="btn btn-primary" href="/contact/?category=Powdered%20Beverage">{T('brief.button')}</a>
 </div>
 </div>
 </div>
@@ -238,11 +261,11 @@ home = head('HALUMI | Food & Beverage Contract Manufacturing Partner',
 <section class="section">
 <div class="container split">
 <div class="stack">
-<div class="eyebrow">Company introduction</div>
-<h2>More Than a Manufacturer. Your Product Development Partner.</h2>
-<p>Most contract manufacturers sell capacity. HALUMI also brings formulation, sampling, quality control and packaging support, so you can launch a product with your own brand without building a factory.</p>
-<p>We work with entrepreneurs starting their first brand, owners extending a product line, and distributors who need a reliable production partner.</p>
-<a class="link-arrow" href="/about/">About HALUMI &rarr;</a>
+<div class="eyebrow">{T('intro.eyebrow')}</div>
+<h2>{T('intro.title')}</h2>
+<p>{T('intro.p1')}</p>
+<p>{T('intro.p2')}</p>
+<a class="link-arrow" href="/about/">{T('intro.link')} &rarr;</a>
 </div>
 {ph('production floor', 'tall')}
 </div>
@@ -250,34 +273,34 @@ home = head('HALUMI | Food & Beverage Contract Manufacturing Partner',
 
 <section class="section white">
 <div class="container">
-{section_head('Manufacturing capabilities', 'Our Manufacturing Expertise', 'Four product categories, each with its own page covering formulas, packaging options, minimum order and sampling.')}
+{sh('expertise.eyebrow', 'expertise.title', 'expertise.sub')}
 <div class="grid-4">{cat_cards()}</div>
 </div>
 </section>
 
 <section class="section dark">
 <div class="container">
-{section_head('Why HALUMI', 'The Right Partner for Your Next Product')}
+{sh('why.eyebrow', 'why.title')}
 <div class="grid-4">
-<div class="card"><h3>Product development</h3><p>Formulation, flavor tuning and sample rounds handled by our R&amp;D team.</p></div>
-<div class="card"><h3>Manufacturing</h3><p>Blending, filling and sealing lines sized for startups and growing brands.</p></div>
-<div class="card"><h3>Quality control</h3><p>Batch checks against your approved spec, with records kept for every run.</p></div>
-<div class="card"><h3>Packaging solutions</h3><p>Help choosing pouch, sachet or jar, plus label and artwork guidance.</p></div>
+<div class="card"><h3>{T('why.c1t')}</h3><p>{T('why.c1d')}</p></div>
+<div class="card"><h3>{T('why.c2t')}</h3><p>{T('why.c2d')}</p></div>
+<div class="card"><h3>{T('why.c3t')}</h3><p>{T('why.c3d')}</p></div>
+<div class="card"><h3>{T('why.c4t')}</h3><p>{T('why.c4d')}</p></div>
 </div>
 </div>
 </section>
 
 <section class="section">
 <div class="container">
-{section_head('Manufacturing process', 'From Your Idea to a Finished Product', 'Six stages, the same order on every project. Typical time from first consultation to delivery is 5 to 8 weeks.')}
+{sh('process.eyebrow', 'process.title', 'process.sub')}
 {steps_html()}
-<p style="margin-top:24px"><a class="link-arrow" href="/how-it-works/">See the full process &rarr;</a></p>
+<p style="margin-top:24px"><a class="link-arrow" href="/how-it-works/">{T('process.link')} &rarr;</a></p>
 </div>
 </section>
 
 <section class="section white">
 <div class="container">
-{section_head('Minimum order and indicative pricing', 'Know the Numbers Before You Call', 'Clear starting points help serious buyers decide faster. Final price depends on formula, ingredients, packaging and volume.')}
+{sh('pricing.eyebrow', 'pricing.title', 'pricing.sub')}
 {price_table()}
 </div>
 </section>
@@ -286,26 +309,26 @@ home = head('HALUMI | Food & Beverage Contract Manufacturing Partner',
 <div class="container split">
 {ph('QC laboratory', 'tall')}
 <div class="stack">
-<div class="eyebrow">Facilities and quality assurance</div>
-<h2>Quality Starts Behind the Scenes</h2>
-<p>Every batch is checked against your approved specification: moisture, particle size, taste, net weight and packaging seal before it leaves the plant.</p>
-<div class="badges"><span class="badge">BPOM</span><span class="badge">Halal</span><span class="badge">HACCP</span><span class="badge">ISO 22000</span></div>
-<p class="note">Placeholder badges. Show only certificates the company actually holds, with valid dates.</p>
+<div class="eyebrow">{T('quality.eyebrow')}</div>
+<h2>{T('quality.title')}</h2>
+<p>{T('quality.text')}</p>
+<div class="badges">{badges_html()}</div>
+{note_html('quality.note')}
 </div>
 </div>
 </section>
 
 <section class="section">
 <div class="container">
-{section_head('Selected product portfolio', 'Products We Have Brought to Market')}
+{sh('portfolio.eyebrow', 'portfolio.title')}
 <div class="grid-4">{project_cards()}</div>
-<p style="margin-top:24px"><a class="link-arrow" href="/portfolio/">View all projects &rarr;</a></p>
+<p style="margin-top:24px"><a class="link-arrow" href="/portfolio/">{T('portfolio.link')} &rarr;</a></p>
 </div>
 </section>
 
 <section class="section white">
 <div class="container">
-{section_head('Our business partners', 'Building Successful Products Together')}
+{sh('testi.eyebrow', 'testi.title')}
 <div class="grid-2">
 {testimonials_html()}
 </div>
@@ -313,9 +336,9 @@ home = head('HALUMI | Food & Beverage Contract Manufacturing Partner',
 </section>
 <section class="section">
 <div class="container">
-{section_head('Insights and knowledge', 'Knowledge for Better Products', 'Guides on contract manufacturing, product development and packaging.')}
+{sh('insights.eyebrow', 'insights.title', 'insights.sub')}
 <div class="grid-3">{article_cards(limit=3)}</div>
-<p style="margin-top:24px"><a class="link-arrow" href="/insights/">All articles &rarr;</a></p>
+<p style="margin-top:24px"><a class="link-arrow" href="/insights/">{T('insights.link')} &rarr;</a></p>
 </div>
 </section>
 ''' + cta_band() + footer()

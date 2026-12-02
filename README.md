@@ -8,7 +8,7 @@ A bilingual website (English at `/`, Indonesian at `/id/`, 35 pages each) manage
     uploads/        Original photos uploaded from the dashboard
     scripts/        build.py (pages), images.mjs (photos to WebP), content.py, build_en.py, build_id.py
     public/         The built website. Cloudflare publishes this folder.
-    public/admin/   Dashboard home, content editor (Sveltia CMS, Decap fallback in classic/), inquiry inbox
+    public/admin/   The dashboard (one app: sections, content, photos) and the inquiry inbox
     functions/      Form endpoint, inbox API, Cloudflare Access check, GitHub login hand-off
     migrations/     Database table for the inbox
     tests/          Automated tests: npm test

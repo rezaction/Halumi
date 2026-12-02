@@ -1,19 +1,23 @@
 # Dashboard setup (one time, about 30 minutes)
 
-The dashboard has two parts, both under `/admin/` and both behind your Cloudflare Access login:
+The dashboard lives at `/admin/` behind your Cloudflare Access login. It is one app with a menu on the left (a bottom tab bar on phones):
 
-- **Dashboard home** (`/admin/`): a start page with shortcuts and the number of new inquiries.
-- **Content editor** (`/admin/cms/`): edit articles, portfolio, products and prices, testimonials, settings and photos, in English and Indonesian. The editor is Sveltia CMS, a modern, mobile-friendly editor that uses the same configuration as Decap. `/admin/classic/` opens the same content in Decap CMS as a fallback. Saving commits to your GitHub repository, and Cloudflare rebuilds the site in about 1 to 2 minutes.
-- **Inquiry inbox** (`/admin/inbox/`): every form submission is stored, with status, notes, search and CSV export.
+- **Overview**: counts, shortcuts and the latest changes.
+- **Website sections** (18 of them, numbered from the header down to the footer): brand name and logo, header and menu, each block of the home page, the call-to-action band, footer, contact details, page titles for Google, tracking and demo mode. Every text has an English and an Indonesian box.
+- **Content**: articles, products and prices, product categories, portfolio projects, testimonials. Add, edit, delete.
+- **Photos**: replace any photo. It is shrunk and converted to WebP in the browser and cropped to the 3:2 slot when the site builds.
+- **Inquiries**: messages from the contact form (status, notes, search, CSV).
 
-Who can sign in needs **both**: an email allowed in Cloudflare Access (step 3) **and** a GitHub account with write access to the repository (step 2). Access protects the pages and the inbox; GitHub decides who may change content.
+Saving commits to your GitHub repository and Cloudflare rebuilds the site in about 1 to 2 minutes. Text you leave unchanged keeps the standard wording, so you only store what you edit (`content/site.json`, `content/pages.json`).
+
+Who can sign in needs **both**: an email allowed in Cloudflare Access (step 3) **and** a GitHub account with write access to the repository (step 2). Access protects the pages; GitHub decides who may change content.
 
 ## 1. Publish from GitHub to Cloudflare Pages
 
 1. Push this folder to a GitHub repository (private is fine). Note its name, like `yourname/halumi-website`.
 2. Cloudflare > Workers & Pages > Create > Pages > Connect to Git. Pick the repository.
 3. Framework preset: None. **Build command: `npm install && npm run build`**. **Build output directory: `public`**.
-4. Open `public/admin/config.js` and change `REPO` to your repository name. Commit.
+4. Nothing to edit in the code: the dashboard asks for the repository name (like `yourname/halumi-website`) the first time you sign in and remembers it in that browser. If you prefer, put it in `public/admin/config.js` (`repo`).
 
 The build does two things: `node scripts/images.mjs` turns uploaded photos into WebP, then `python3 scripts/build.py` writes every page from `content/`. (The build image ships with Node and Python. If a build ever complains about Python, add the variable `PYTHON_VERSION` = `3.11`.)
 
@@ -44,27 +48,21 @@ Safety net: the site also checks the Access token itself. If these two variables
 
 ## 5. First check
 
-1. Open `https://YOUR-DOMAIN/admin/`. You should get the Access email-code screen, then the dashboard home. Press Edit content and log in with GitHub.
-2. Edit something small in Settings, press Publish, wait 1 to 2 minutes, reload the site.
+1. Open `https://YOUR-DOMAIN/admin/`. You should get the Access email-code screen, then the dashboard home. Press Sign in with GitHub (enter the repository name once).
+2. Open section 3 (Home: Hero), change the headline, press Save and publish, wait 1 to 2 minutes, reload the site.
 3. Send a test inquiry from the Contact page. It should appear in `/admin/inbox/`.
 
 ## How photos work
 
-In the dashboard open **Photos**, find the slot (for example "powder blending"), upload any JPG, PNG or WebP, any size, and Publish. During the build each photo is automatically:
-
-- corrected for phone rotation,
-- cropped to the 3:2 shape of the slot (the crop follows the most detailed part of the picture),
-- never enlarged, limited to 1600 px wide, and saved as WebP (about 100 to 400 KB),
-- also saved as an 800 px version that phones download instead.
-
-Slots without a photo keep the dashed placeholder. A broken or unreadable upload is skipped with a warning in the build log, and the site still deploys. To remove a photo, clear the field and publish. Keep each original under about 25 MB (GitHub's limit is 100 MB).
+Open **Photos**, pick the slot (for example "production floor"), choose any JPG, PNG or WebP of any size and press Save and publish. In the browser it is shrunk (longest side 2400 px) and converted to WebP. During the site build each photo is also corrected for phone rotation, cropped to the 3:2 slot (following the most detailed part), limited to 1600 px wide, and an 800 px version is made for phones. Slots without a photo keep the dashed placeholder. A broken upload is skipped with a warning in the build log and the site still deploys.
 
 ## Day-to-day notes
 
-- **Add an article, project, category or product**: Collections > New. The page appears in English and Indonesian, in menus, lists and the sitemap. The "URL name" becomes part of the address, so choose it carefully; changing it later changes the page address.
-- **Delete** removes the page on the next build.
-- **Page text that is not in the dashboard** (About, Services, How It Works, legal pages, headings and buttons) lives in `scripts/build_en.py` and `scripts/build_id.py`. Ask a developer to change it, or extend the dashboard (`public/admin/config.js` plus `scripts/content.py`).
-- **Go live**: in Settings > Demo mode, untick the demo option. This removes the marquee and lets Google index the site. Also set the real domain, WhatsApp number and contact details there.
-- **Brand name**: text inside pages says HALUMI directly. To rename it, search and replace in `content/`, `scripts/` and `public/assets/js/main.js`.
-- **Editor versions**: `public/admin/cms/index.html` loads Sveltia CMS and `public/admin/classic/index.html` loads Decap CMS 3.x, both from unpkg. Once you have tested them, pin each to the exact version in the script address so a surprise update cannot change the editor.
+- **New article, product, category or project**: Content, pick the type, New. Fill English and Indonesian. The address is made from the title and cannot be changed afterwards. The page appears in menus, lists and the sitemap.
+- **Delete** removes the page on the next build. A category that still has products or projects cannot be deleted.
+- **Brand name and logo**: section 1. The name changes everywhere, in both languages. A logo image replaces the text in the header; empty shows the name as text.
+- **Page titles and Google descriptions**: section 17 lists every page.
+- **Go live**: section 18 (Tracking & demo mode), turn demo mode off. This removes the marquee and lets Google index the site. Also set the real website address (section 1) and contact details (section 16).
+- **Text inside long pages** (About, Services, How It Works, legal paragraphs) is still in `scripts/build_en.py` and `scripts/build_id.py`; their titles and banners are editable in section 17.
+- **If something fails**: the red message names the problem. "Changed somewhere else" means another editor saved the same page first; reload and apply your edit again.
 - Local preview: `npm install && npm run build`, then `python3 -m http.server 8080 --directory public`.

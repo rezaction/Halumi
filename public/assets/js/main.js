@@ -4,6 +4,7 @@
 // WhatsApp number, analytics IDs and the demo tape come from content/settings.json (edited in the dashboard).
 // The build writes them to /assets/js/config.js. The values below are only fallbacks.
 var CFG = window.SITE_CONFIG || {};
+var BRAND = CFG.brand || 'HALUMI';
 var WHATSAPP_NUMBER = CFG.whatsapp || '6281200000000';   // international format, no plus sign
 var DEMO_MODE = CFG.demoMode !== undefined ? !!CFG.demoMode : true;  // false removes the demo tape above the header and below the footer
 var DEMO_TAPE_TEXT = CFG.demoTapeText || 'DESIGN DEMO BY GOLDEN NESTLING \u2022  ALL CONTENT FOR PRESENTATION PURPOSES ONLY.';
@@ -23,7 +24,7 @@ var INQUIRY_ENDPOINT = '/api/inquiry';  // Cloudflare Pages Function in function
       send: 'Send Inquiry', sending: 'Sending...',
       ok: 'Thank you. Your inquiry has been sent and our team will reply within one business day.',
       fail: 'The form could not be sent right now. Please send the same details by WhatsApp: ', openWa: 'Open WhatsApp',
-      waIntro: 'Hello HALUMI, I would like to discuss a product project.', name: 'Name', wa: 'WhatsApp', cat: 'Category',
+      waIntro: 'Hello ' + BRAND + ', I would like to discuss a product project.', name: 'Name', wa: 'WhatsApp', cat: 'Category',
       vol: 'Estimated first order', idea: 'Product idea',
       cta: '/contact/'
     },
@@ -33,7 +34,7 @@ var INQUIRY_ENDPOINT = '/api/inquiry';  // Cloudflare Pages Function in function
       send: 'Kirim Permintaan', sending: 'Mengirim...',
       ok: 'Terima kasih. Permintaan Anda sudah terkirim dan tim kami akan membalas dalam satu hari kerja.',
       fail: 'Formulir belum bisa dikirim saat ini. Silakan kirim data yang sama lewat WhatsApp: ', openWa: 'Buka WhatsApp',
-      waIntro: 'Halo HALUMI, saya ingin berdiskusi tentang proyek produk.', name: 'Nama', wa: 'WhatsApp', cat: 'Kategori',
+      waIntro: 'Halo ' + BRAND + ', saya ingin berdiskusi tentang proyek produk.', name: 'Nama', wa: 'WhatsApp', cat: 'Kategori',
       vol: 'Perkiraan pesanan pertama', idea: 'Ide produk',
       cta: '/id/kontak/'
     }
